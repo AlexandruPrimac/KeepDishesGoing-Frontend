@@ -1,68 +1,85 @@
+@import "tailwindcss";
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+    /* Global font + brand palette */
+    --color-bg: #fffaf5;
+    --color-text: #2b2118;
+    --color-accent: #f59e0b; /* amber-500 */
+    --color-accent-dark: #d97706; /* amber-600 */
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+    font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-weight: 400;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
+/* --- links --- */
 a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+    font-weight: 500;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 a:hover {
-  color: #535bf2;
+    color: var(--color-accent-dark);
 }
 
+/* --- body defaults --- */
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #fff8ec, #ffffff);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* --- headings --- */
+h1, h2, h3, h4, h5 {
+    color: var(--color-text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
+/* --- buttons (base tone) --- */
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    padding: 0.6em 1.4em;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: inherit;
+    background-color: var(--color-accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 button:hover {
-  border-color: #646cff;
+    background-color: var(--color-accent-dark);
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* --- light/dark scheme switch --- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg: #1a1a1a;
+        --color-text: #f3f3f3;
+    }
+
+    body {
+        background: linear-gradient(to bottom right, #1f1b16, #1a1a1a);
+    }
+
+    button {
+        background-color: var(--color-accent-dark);
+    }
 }
