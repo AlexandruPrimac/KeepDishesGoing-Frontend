@@ -1,23 +1,35 @@
+import { Utensils } from "lucide-react"
+
 export default function Navbar() {
     return (
-        <header className="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-gray-100">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <a href="#" className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gray-900 text-white font-bold">
-            K
-          </span>
-                    <span className="text-gray-900 font-semibold">Keep Dishes Going</span>
-                </a>
-                <nav className="hidden md:flex items-center gap-6 text-sm text-gray-600">
-                    <a className="hover:text-gray-900" href="#how-it-works">How it works</a>
-                    <a className="hover:text-gray-900" href="#restaurants">Restaurants</a>
-                    <a className="hover:text-gray-900" href="#faq">FAQ</a>
-                </nav>
-                <div className="flex items-center gap-3">
-                    <button className="text-sm font-medium px-3 py-2 rounded-xl hover:bg-gray-100">Sign in</button>
-                    <button className="text-sm font-medium px-4 py-2 rounded-xl bg-gray-900 text-white hover:bg-gray-800">Get started</button>
+        <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+            <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                    <Utensils className="h-8 w-8" />
+                    <span className="text-2xl font-serif font-semibold tracking-tight">Keep Dishes Going</span>
                 </div>
+                <nav className="hidden md:flex items-center gap-8">
+                    <a
+                        href="#features"
+                        className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        Features
+                    </a>
+                    <a
+                        href="#how-it-works"
+                        className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        How It Works
+                    </a>
+                    <a
+                        href="#about"
+                        className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        About
+                    </a>
+                </nav>
             </div>
         </header>
-    );
+    )
 }
+
