@@ -1,43 +1,75 @@
-import { useForm } from "react-hook-form"
+import { useForm } from "react-hook-form";
 import Navbar from "../components/Navbar.tsx";
-import {Calendar, ChefHat, Clock, ImageIcon, Mail, MapPin, Utensils} from "lucide-react";
+import { Calendar, ChefHat, Clock, ImageIcon, Mail, MapPin, Utensils } from "lucide-react";
 import Footer from "../components/Footer.tsx";
+import { useState } from "react";
+import { api } from "../services/dataService.ts";
 
 type RestaurantFormData = {
-    name: string
-    address: string
-    contactEmail: string
-    pictureUrl: string
-    cuisineType: string
-    priceCategory: string
-    preparationTime: number
-    openingHours: string
-}
+    name: string;
+    street: string;
+    number: string;
+    postalCode: string;
+    city: string;
+    contactEmail: string;
+    pictureUrl: string;
+    cuisineType: string;
+    priceCategory: string;
+    preparationMinutes: number;
+    monday: string;
+    tuesday: string;
+    wednesday: string;
+    thursday: string;
+    friday: string;
+    saturday: string;
+    sunday: string;
+};
 
 export default function CreateRestaurantPage() {
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-        reset,
-    } = useForm<RestaurantFormData>({
-        defaultValues: {
-            name: "",
-            address: "",
-            contactEmail: "",
-            pictureUrl: "",
-            cuisineType: "",
-            priceCategory: "",
-            preparationTime: 30,
-            openingHours: "",
-        },
-    })
+    const { register, handleSubmit, formState: { errors }, reset } = useForm<RestaurantFormData>();
+    const [loading, setLoading] = useState(false);
 
-    const onSubmit = (data: RestaurantFormData) => {
-        console.log("Restaurant data:", data)
-        alert("✅ Restaurant created successfully! (Frontend only)")
-        reset()
-    }
+    const onSubmit = async (data: RestaurantFormData) => {
+        setLoading(true);
+        try {
+            const payload = {
+                name: data.name,
+                address: {
+                    street: data.street,
+                    number: data.number,
+                    postalCode: data.postalCode,
+                    city: data.city,
+                },
+                contactEmail: data.contactEmail,
+                pictureUrl: data.pictureUrl,
+                cuisineType: data.cuisineType.toUpperCase(),
+                priceCategory: data.priceCategory.toUpperCase(),
+                preparationTime: {
+                    minutes: data.preparationMinutes,
+                },
+                openingHours: {
+                    schedule: {
+                        MONDAY: data.monday || "CLOSED",
+                        TUESDAY: data.tuesday || "CLOSED",
+                        WEDNESDAY: data.wednesday || "CLOSED",
+                        THURSDAY: data.thursday || "CLOSED",
+                        FRIDAY: data.friday || "CLOSED",
+                        SATURDAY: data.saturday || "CLOSED",
+                        SUNDAY: data.sunday || "CLOSED",
+                    },
+                },
+            };
+
+            await api.post("/api/restaurants/create", payload);
+            alert("✅ Restaurant created successfully!");
+            reset();
+        } catch (err: any) {
+            console.error(err);
+            alert("❌ Failed to create restaurant: " + (err.response?.data?.message || err.message));
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
@@ -46,9 +78,7 @@ export default function CreateRestaurantPage() {
             <main className="flex-1 container mx-auto px-4 py-12">
                 <div className="max-w-2xl mx-auto">
                     <div className="mb-8">
-                        <h1 className="text-4xl font-serif font-bold mb-2">
-                            Create Your Restaurant
-                        </h1>
+                        <h1 className="text-4xl font-serif font-bold mb-2">Create Your Restaurant</h1>
                         <p className="text-muted-foreground">
                             Fill in the details below to set up your restaurant profile on Keep Dishes Going.
                         </p>
@@ -67,26 +97,31 @@ export default function CreateRestaurantPage() {
                                 placeholder="La Bella Cucina"
                                 className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
                             />
-                            {errors.name && (
-                                <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
-                            )}
+                            {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
                         </div>
 
-                        {/* Address */}
-                        <div>
-                            <label className="flex items-center gap-2 text-sm font-medium mb-2">
-                                <MapPin className="h-4 w-4" />
-                                Full Address
-                            </label>
-                            <input
-                                {...register("address", { required: "Address is required" })}
-                                type="text"
-                                placeholder="123 Main Street, 2000 Antwerp, Belgium"
-                                className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
-                            />
-                            {errors.address && (
-                                <p className="text-red-500 text-sm mt-1">{errors.address.message}</p>
-                            )}
+                        {/* Address Fields */}
+                        <label className="flex items-center gap-2 text-sm font-medium mb-2">
+                        <MapPin className="h-4 w-4" />
+                            Address
+                        </label>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label className="flex items-center gap-2 text-sm font-medium mb-2">Street</label>
+                                <input {...register("street", { required: "Street is required" })} className="w-full px-2 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring" />
+                            </div>
+                            <div>
+                                <label className="flex items-center gap-2 text-sm font-medium mb-2">Number</label>
+                                <input {...register("number", { required: "Number is required" })} className="w-full px-2 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring" />
+                            </div>
+                            <div>
+                                <label className="flex items-center gap-2 text-sm font-medium mb-2">Postal Code</label>
+                                <input {...register("postalCode", { required: "Postal code is required" })} className="w-full px-2 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring" />
+                            </div>
+                            <div>
+                                <label className="flex items-center gap-2 text-sm font-medium mb-2">City</label>
+                                <input {...register("city", { required: "City is required" })} className="w-full px-2 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring" />
+                            </div>
                         </div>
 
                         {/* Contact Email */}
@@ -108,9 +143,7 @@ export default function CreateRestaurantPage() {
                                 className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             {errors.contactEmail && (
-                                <p className="text-red-500 text-sm mt-1">
-                                    {errors.contactEmail.message}
-                                </p>
+                                <p className="text-red-500 text-sm mt-1">{errors.contactEmail.message}</p>
                             )}
                         </div>
 
@@ -133,9 +166,7 @@ export default function CreateRestaurantPage() {
                                 className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
                             />
                             {errors.pictureUrl && (
-                                <p className="text-red-500 text-sm mt-1">
-                                    {errors.pictureUrl.message}
-                                </p>
+                                <p className="text-red-500 text-sm mt-1">{errors.pictureUrl.message}</p>
                             )}
                         </div>
 
@@ -173,15 +204,13 @@ export default function CreateRestaurantPage() {
                                 className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
                             >
                                 <option value="">Select price category</option>
-                                <option value="€">€ - Cheap</option>
-                                <option value="€€">€€ - Regular</option>
-                                <option value="€€€">€€€ - Expensive</option>
-                                <option value="€€€€">€€€€ - Premium</option>
+                                <option value="CHEAP">€ - Cheap</option>
+                                <option value="REGULAR">€€ - Regular</option>
+                                <option value="Expensive">€€€ - Expensive</option>
+                                <option value="Premium">€€€€ - Premium</option>
                             </select>
                             {errors.priceCategory && (
-                                <p className="text-red-500 text-sm mt-1">
-                                    {errors.priceCategory.message}
-                                </p>
+                                <p className="text-red-500 text-sm mt-1">{errors.priceCategory.message}</p>
                             )}
                         </div>
 
@@ -192,48 +221,43 @@ export default function CreateRestaurantPage() {
                                 Default Preparation Time (minutes)
                             </label>
                             <input
-                                {...register("preparationTime", {
+                                {...register("preparationMinutes", {
                                     required: "Preparation time is required",
                                     valueAsNumber: true,
                                     min: { value: 1, message: "Must be at least 1 minute" },
                                 })}
                                 type="number"
                                 placeholder="30"
-                                className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+                                className="w-full px-2 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
                             />
-                            {errors.preparationTime && (
-                                <p className="text-red-500 text-sm mt-1">
-                                    {errors.preparationTime.message}
-                                </p>
-                            )}
                         </div>
 
                         {/* Opening Hours */}
                         <div>
                             <label className="flex items-center gap-2 text-sm font-medium mb-2">
                                 <Calendar className="h-4 w-4" />
-                                Opening Hours
+                                Opening Hours (e.g. 10:00-22:00)
                             </label>
-                            <textarea
-                                {...register("openingHours", { required: "Opening hours are required" })}
-                                rows={4}
-                                placeholder="Mon-Fri: 11:00-22:00&#10;Sat-Sun: 12:00-23:00"
-                                className="w-full px-4 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring resize-none"
-                            />
-                            {errors.openingHours && (
-                                <p className="text-red-500 text-sm mt-1">
-                                    {errors.openingHours.message}
-                                </p>
-                            )}
+                            {["monday","tuesday","wednesday","thursday","friday","saturday","sunday"].map((day) => (
+                                <div key={day} className="flex items-center justify-between mb-2">
+                                    <label className="capitalize w-28">{day}</label>
+                                    <input
+                                        {...register(day as keyof RestaurantFormData)}
+                                        placeholder="e.g. 10:00-22:00 or CLOSED"
+                                        className="w-full px-2 py-2 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring"
+                                    />
+                                </div>
+                            ))}
                         </div>
 
                         {/* Submit Button */}
                         <div className="pt-4">
                             <button
                                 type="submit"
-                                className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors"
+                                disabled={loading}
+                                className="w-full bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors disabled:opacity-60"
                             >
-                                Create Restaurant
+                                {loading ? "Creating..." : "Create Restaurant"}
                             </button>
                         </div>
                     </form>
@@ -242,5 +266,5 @@ export default function CreateRestaurantPage() {
 
             <Footer />
         </div>
-    )
+    );
 }
