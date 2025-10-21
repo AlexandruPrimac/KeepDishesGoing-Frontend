@@ -6,7 +6,7 @@ import SecurityContext from "../context/SecurityContext.ts";
 import {useContext} from "react";
 
 export default function Navbar() {
-    const {isAuthenticated, login, loggedInUser} = useContext(SecurityContext);
+    const {isAuthenticated, login} = useContext(SecurityContext);
 
     function handleLogout() {
         keycloak.logout({redirectUri: window.location.origin});
@@ -65,7 +65,7 @@ export default function Navbar() {
                     ) : (
                         <button
                             onClick={handleLogout}
-                            className="inline-flex items-center gap-2 bg-muted text-foreground px-4 py-2 rounded-md font-medium hover:bg-muted/80 transition-colors"
+                            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
                         >
                             <LogOut className="h-4 w-4"/>
                             Log Out
