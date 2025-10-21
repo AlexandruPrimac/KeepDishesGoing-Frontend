@@ -1,17 +1,28 @@
-import { Utensils } from "lucide-react"
-import { HashLink } from "react-router-hash-link"
+import {LogIn, LogOut, Utensils} from "lucide-react"
+import {HashLink} from "react-router-hash-link"
 import {Link} from "react-router";
+import {keycloak} from "../context/SecurityContextProvider.tsx";
+import SecurityContext from "../context/SecurityContext.ts";
+import {useContext} from "react";
 
 export default function Navbar() {
+    const {isAuthenticated, login, loggedInUser} = useContext(SecurityContext);
+
+    function handleLogout() {
+        keycloak.logout({redirectUri: window.location.origin});
+    }
+
     return (
-        <header className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+        <header
+            className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
             <div className="container mx-auto px-4 py-4 flex items-center justify-between">
                 {/* Logo */}
-                <Link
-                    to="/">
+                <Link to="/">
                     <div className="flex items-center gap-2">
-                        <Utensils className="h-8 w-8" />
-                        <span className="text-2xl font-serif font-semibold tracking-tight">Keep Dishes Going</span>
+                        <Utensils className="h-8 w-8"/>
+                        <span className="text-2xl font-serif font-semibold tracking-tight">
+              Keep Dishes Going
+            </span>
                     </div>
                 </Link>
 
@@ -40,9 +51,30 @@ export default function Navbar() {
                     >
                         About
                     </HashLink>
+
+
+                    {/* Auth Button */}
+                    {!isAuthenticated() ? (
+                        <button
+                            onClick={login}
+                            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors"
+                        >
+                            <LogIn className="h-4 w-4"/>
+                            Log In
+                        </button>
+                    ) : (
+                        <button
+                            onClick={handleLogout}
+                            className="inline-flex items-center gap-2 bg-muted text-foreground px-4 py-2 rounded-md font-medium hover:bg-muted/80 transition-colors"
+                        >
+                            <LogOut className="h-4 w-4"/>
+                            Log Out
+                        </button>
+                    )}
+
                 </nav>
             </div>
         </header>
-    )
+    );
 }
 
