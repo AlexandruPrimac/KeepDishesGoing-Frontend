@@ -3,9 +3,10 @@ import {Clock, MapPin, Search, Timer, Utensils} from "lucide-react";
 import Footer from "../components/Footer.tsx";
 import {useMemo, useState} from "react";
 import {useAllRestaurants} from "../hooks/useAllRestaurants.ts";
+import {Link} from "react-router";
 
 export default function RestaurantsPage() {
-    const { data: restaurants, isLoading, isError } = useAllRestaurants();
+    const {data: restaurants, isLoading, isError} = useAllRestaurants();
 
     // 🔍 Search and filters
     const [searchTerm, setSearchTerm] = useState("");
@@ -51,7 +52,7 @@ export default function RestaurantsPage() {
 
     return (
         <div className="min-h-screen flex flex-col">
-            <Navbar />
+            <Navbar/>
 
             {/* Hero Section */}
             <section className="bg-secondary/30 py-12 md:py-16">
@@ -66,8 +67,9 @@ export default function RestaurantsPage() {
                         </p>
 
                         {/* Search Bar */}
-                        <div className="bg-white rounded-lg border border-gray-200 p-2 flex items-center gap-2 max-w-2xl mx-auto">
-                            <Search className="h-5 w-5 text-muted-foreground ml-2" />
+                        <div
+                            className="bg-white rounded-lg border border-gray-200 p-2 flex items-center gap-2 max-w-2xl mx-auto">
+                            <Search className="h-5 w-5 text-muted-foreground ml-2"/>
                             <input
                                 type="text"
                                 placeholder="Search restaurants or cuisines..."
@@ -112,7 +114,7 @@ export default function RestaurantsPage() {
                     {/* Preparation Time Slider */}
                     <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-6">
                         <div className="flex items-center gap-2 text-muted-foreground">
-                            <Timer className="h-4 w-4" />
+                            <Timer className="h-4 w-4"/>
                             <span className="text-sm font-medium">
                 Max Preparation Time:{" "}
                                 <span className="text-foreground font-semibold">
@@ -170,8 +172,9 @@ export default function RestaurantsPage() {
                     {!isLoading && filteredRestaurants.length > 0 && (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {filteredRestaurants.map((restaurant) => (
-                                <div
+                                <Link
                                     key={restaurant.id.id}
+                                    to={`/restaurant/${restaurant.id.id}`} // navigate to detail page
                                     className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
                                 >
                                     <div className="h-48 bg-muted relative">
@@ -200,32 +203,32 @@ export default function RestaurantsPage() {
                                         </div>
 
                                         <p className="text-sm text-muted-foreground flex items-center gap-1">
-                                            <Utensils className="h-4 w-4" />
+                                            <Utensils className="h-4 w-4"/>
                                             <span>{restaurant.cuisineType}</span>
                                         </p>
 
                                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                                             <div className="flex items-center gap-1">
-                                                <MapPin className="h-4 w-4" />
+                                                <MapPin className="h-4 w-4"/>
                                                 <span>
                           {restaurant.address.city},{" "}
                                                     {restaurant.address.street} {restaurant.address.number}
                         </span>
                                             </div>
                                             <div className="flex items-center gap-1">
-                                                <Clock className="h-4 w-4" />
+                                                <Clock className="h-4 w-4"/>
                                                 <span>{restaurant.preparationTimeMinutes} min</span>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </Link>
                             ))}
                         </div>
                     )}
                 </div>
             </section>
 
-            <Footer />
+            <Footer/>
         </div>
     );
 }

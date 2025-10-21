@@ -20,7 +20,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<HomePage/>}/>
                     <Route path="/restaurants" element={<RestaurantsPage/>}/>
-                    <Route path="/restaurant" element={<RestaurantPage/>}/>
+                    <Route path="/restaurant/:id" element={<RestaurantPage/>}/>
                     <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
                     <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
                 </Routes>
