@@ -5,10 +5,9 @@ import {BrowserRouter, Route, Routes} from "react-router";
 import RestaurantPage from "./pages/RestaurantPage.tsx";
 import CreateRestaurantPage from "./pages/CreateRestaurantPage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
-import {SecuredPage} from "./pages/SecuredPage.tsx";
-import {PublicPage} from "./pages/PublicPage.tsx";
 import {RouteGuard} from "./components/RouteGuard.tsx";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import OwnerDashboardPage from "./pages/OwnerDashboardPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -23,8 +22,7 @@ function App() {
                     <Route path="/restaurants" element={<RestaurantsPage/>}/>
                     <Route path="/restaurant" element={<RestaurantPage/>}/>
                     <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
-                    <Route path="/securedPage" element={<RouteGuard><SecuredPage/></RouteGuard>}/>
-                    <Route path="/publicpage" element={<PublicPage/>}/>
+                    <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
                 </Routes>
             </BrowserRouter>
         </SecurityContextProvider>

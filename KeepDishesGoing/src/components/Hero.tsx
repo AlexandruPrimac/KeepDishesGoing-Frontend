@@ -30,10 +30,14 @@ export default function Hero() {
                     </Link>
 
                     {/* Owner Button */}
-                    <button className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-transparent text-primary text-lg font-medium px-8 py-6 h-auto hover:bg-primary/10 hover:border-primary transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30">
-                        <ChefHat className="h-5 w-5 transition-transform group-hover:scale-110" />
+                    <Link
+                        to="/owner/dashboard"
+                        className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-transparent text-primary text-lg font-medium px-8 py-6 h-auto hover:bg-primary/10 hover:border-primary transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                    >
+                        <ChefHat className="h-5 w-5 transition-transform group-hover:scale-110 " />
                         Continue as Owner
-                    </button>
+
+                    </Link>
                 </div>
             </div>
         </section>
