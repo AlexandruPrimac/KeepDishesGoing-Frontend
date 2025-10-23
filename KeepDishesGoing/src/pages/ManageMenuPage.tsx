@@ -1,15 +1,17 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import {ArrowLeft, ClipboardList, DollarSign, FileText, Image, Plus, Tag, Utensils,} from "lucide-react";
+import {ArrowLeft, Calendar, ClipboardList, DollarSign, FileText, Image, Plus, Tag, Utensils,} from "lucide-react";
 import {Link, useParams} from "react-router";
 import {useRestaurantMenu} from "../hooks/useRestaurantMenu.ts";
 import {useState} from "react";
 import {useCreateDish} from "../hooks/useCreateDish.ts";
+import {useSchedulePublish} from "../hooks/useScheduleDishState.ts";
 
 export default function OwnerMenuPage() {
     const {id: restaurantId} = useParams<{ id: string }>();
     const {data: menu, isLoading, isError, refetch} = useRestaurantMenu(restaurantId!);
     const {mutateAsync: createDish, isPending} = useCreateDish();
+    const {mutateAsync: schedulePublish, isPending: isScheduling} = useSchedulePublish();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -20,6 +22,11 @@ export default function OwnerMenuPage() {
         pictureUrl: "",
     });
 
+    const [selectedDishes, setSelectedDishes] = useState<number[]>([]);
+    const [actionType, setActionType] = useState<"PUBLISH" | "UNPUBLISH">("PUBLISH");
+    const [runAt, setRunAt] = useState("");
+
+    // ------------------ Create Dish ------------------
     async function handleAddDish(e: React.FormEvent) {
         e.preventDefault();
         if (!restaurantId) return;
@@ -43,12 +50,51 @@ export default function OwnerMenuPage() {
                 price: "",
                 pictureUrl: "",
             });
-            await refetch(); // refresh menu
+            await refetch();
         } catch (error) {
             console.error("Failed to add dish:", error);
         }
     }
 
+    // ------------------ Schedule Publish ------------------
+    function toggleDishSelection(dishId: number) {
+        setSelectedDishes((prev) =>
+            prev.includes(dishId)
+                ? prev.filter((id) => id !== dishId)
+                : [...prev, dishId]
+        );
+    }
+
+    async function handleSchedule(e: React.FormEvent) {
+        e.preventDefault();
+        if (!restaurantId || selectedDishes.length === 0 || !runAt) {
+            alert("Please select at least one dish and a schedule time.");
+            return;
+        }
+
+        // Convert local datetime to full ISO string with offset
+        const localDate = new Date(runAt);
+        const isoString = localDate.toISOString();
+
+        const schedule = {
+            runAt: isoString,
+            actions: selectedDishes.map((id) => ({dishId: id, type: actionType})),
+        };
+
+        try {
+            await schedulePublish({restaurantId, schedule});
+            alert(
+                `Scheduled ${selectedDishes.length} dish(es) for ${actionType} at ${isoString}`
+            );
+            setSelectedDishes([]);
+            setRunAt("");
+        } catch (err) {
+            console.error("Failed to schedule publish:", err);
+            alert("Something went wrong while scheduling.");
+        }
+    }
+
+    // ------------------ Loading & Error ------------------
     if (isLoading)
         return (
             <div className="min-h-screen flex items-center justify-center text-muted-foreground">
@@ -63,6 +109,7 @@ export default function OwnerMenuPage() {
             </div>
         );
 
+    // ------------------ Page Layout ------------------
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <Navbar/>
@@ -110,7 +157,7 @@ export default function OwnerMenuPage() {
                             />
                         </div>
 
-                        {/* Type */}
+                        {/* Category */}
                         <div>
                             <label className="text-sm font-medium text-muted-foreground">
                                 Category
@@ -142,7 +189,7 @@ export default function OwnerMenuPage() {
                             />
                         </div>
 
-                        {/* Tags - Updated to dropdown */}
+                        {/* Tags */}
                         <div>
                             <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
                                 <Tag className="h-4 w-4"/> Tags
@@ -168,9 +215,7 @@ export default function OwnerMenuPage() {
                             </label>
                             <textarea
                                 value={formData.description}
-                                onChange={(e) =>
-                                    setFormData({...formData, description: e.target.value})
-                                }
+                                onChange={(e) => setFormData({...formData, description: e.target.value})}
                                 className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                                 rows={3}
                                 placeholder="Short description of the dish..."
@@ -185,9 +230,7 @@ export default function OwnerMenuPage() {
                             <input
                                 type="text"
                                 value={formData.pictureUrl}
-                                onChange={(e) =>
-                                    setFormData({...formData, pictureUrl: e.target.value})
-                                }
+                                onChange={(e) => setFormData({...formData, pictureUrl: e.target.value})}
                                 className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                                 placeholder="https://example.com/dish.jpg"
                             />
@@ -206,6 +249,50 @@ export default function OwnerMenuPage() {
                     </form>
                 </section>
 
+                {/* Schedule Publish/Unpublish */}
+                <section className="border border-border rounded-lg p-6 bg-white">
+                    <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                        <Calendar className="h-5 w-5"/>
+                        Schedule Publish / Unpublish
+                    </h2>
+
+                    <form onSubmit={handleSchedule} className="space-y-4">
+                        <div className="flex flex-col md:flex-row gap-4">
+                            <div className="flex-1">
+                                <label className="text-sm font-medium text-muted-foreground">Action</label>
+                                <select
+                                    value={actionType}
+                                    onChange={(e) => setActionType(e.target.value as "PUBLISH" | "UNPUBLISH")}
+                                    className="w-full mt-1 p-2 border border-gray-300 rounded-md"
+                                >
+                                    <option value="PUBLISH">Publish</option>
+                                    <option value="UNPUBLISH">Unpublish</option>
+                                </select>
+                            </div>
+
+                            <div className="flex-1">
+                                <label className="text-sm font-medium text-muted-foreground">Schedule Time</label>
+                                <input
+                                    type="datetime-local"
+                                    value={runAt}
+                                    onChange={(e) => setRunAt(e.target.value)}
+                                    className="w-full mt-1 p-2 border border-gray-300 rounded-md"
+                                />
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={isScheduling}
+                            className="bg-primary text-primary-foreground px-6 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
+                        >
+                            {isScheduling
+                                ? "Scheduling..."
+                                : `Schedule ${actionType} for ${selectedDishes.length} dish(es)`}
+                        </button>
+                    </form>
+                </section>
+
                 {/* Menu Dishes List */}
                 <section className="py-12 flex-1">
                     <div className="container mx-auto px-4">
@@ -218,58 +305,74 @@ export default function OwnerMenuPage() {
                         ) : (
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {Object.values(menu.dishes).map((dish: any) => (
-                                    <Link
-                                        to={`/owner/restaurants/${restaurantId}/dishes/${dish.id.id}/edit`}
+                                    <div
                                         key={dish.id.id}
-                                        className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer block"
+                                        className={`rounded-lg border overflow-hidden transition-shadow ${
+                                            selectedDishes.includes(dish.id.id)
+                                                ? "border-blue-500 shadow-lg"
+                                                : "border-gray-200 hover:shadow-md"
+                                        } bg-white`}
                                     >
-                                        {/* Dish Image */}
-                                        <div className="h-48 bg-muted relative">
-                                            <img
-                                                src={dish.pictureUrl || "/placeholder.png"}
-                                                alt={dish.name}
-                                                className="w-full h-full object-cover"
-                                            />
-
-                                            {/* Optional status badge */}
-                                            {dish.state && (
-                                                <span
-                                                    className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${
-                                                        dish.state === "PUBLISHED"
-                                                            ? "bg-green-500 text-white"
-                                                            : dish.state === "OUT_OF_STOCK"
-                                                                ? "bg-red-500 text-white"
-                                                                : "bg-gray-400 text-white"
-                                                    }`}
-                                                >
-                                                        {dish.state.replace("_", " ")}
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Dish Info */}
-                                        <div className="p-6 space-y-3">
-                                            <div className="flex items-start justify-between">
-                                                <h3 className="text-xl font-semibold">{dish.name}</h3>
-                                                <span className="text-sm font-medium text-muted-foreground">
-                                                    €{dish.price.toFixed(2)}
-                                                </span>
+                                        <Link
+                                            to={`/owner/restaurants/${restaurantId}/dishes/${dish.id.id}/edit`}
+                                            className="block"
+                                        >
+                                            <div className="h-48 bg-muted relative">
+                                                <img
+                                                    src={dish.pictureUrl || "/placeholder.png"}
+                                                    alt={dish.name}
+                                                    className="w-full h-full object-cover"
+                                                />
+                                                {dish.state && (
+                                                    <span
+                                                        className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${
+                                                            dish.state === "PUBLISHED"
+                                                                ? "bg-green-500 text-white"
+                                                                : dish.state === "OUT_OF_STOCK"
+                                                                    ? "bg-red-500 text-white"
+                                                                    : "bg-gray-400 text-white"
+                                                        }`}
+                                                    >
+                            {dish.state.replace("_", " ")}
+                          </span>
+                                                )}
                                             </div>
 
-                                            <p className="text-sm text-muted-foreground line-clamp-2">
-                                                {dish.description || "No description provided."}
-                                            </p>
+                                            <div className="p-6 space-y-3">
+                                                <div className="flex items-start justify-between">
+                                                    <h3 className="text-xl font-semibold">{dish.name}</h3>
+                                                    <span className="text-sm font-medium text-muted-foreground">
+                            €{dish.price.toFixed(2)}
+                          </span>
+                                                </div>
 
-                                            <p className="text-sm text-muted-foreground flex items-center gap-1">
-                                                <Utensils className="h-4 w-4"/>
-                                                <span>
-                                                    {dish.type}
-                                                    {dish.tags ? ` • ${dish.tags}` : ""}
-                                                </span>
-                                            </p>
+                                                <p className="text-sm text-muted-foreground line-clamp-2">
+                                                    {dish.description || "No description provided."}
+                                                </p>
 
+                                                <p className="text-sm text-muted-foreground flex items-center gap-1">
+                                                    <Utensils className="h-4 w-4"/>
+                                                    <span>
+                            {dish.type}
+                                                        {dish.tags ? ` • ${dish.tags}` : ""}
+                          </span>
+                                                </p>
+                                            </div>
+                                        </Link>
+
+                                        {/* Selection checkbox */}
+                                        <div className="p-4 border-t flex items-center gap-2">
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedDishes.includes(dish.id.id)}
+                                                onChange={() => toggleDishSelection(dish.id.id)}
+                                                className="h-4 w-4 accent-primary"
+                                            />
+                                            <span className="text-sm text-muted-foreground">
+                        Select for schedule
+                      </span>
                                         </div>
-                                    </Link>
+                                    </div>
                                 ))}
                             </div>
                         )}
