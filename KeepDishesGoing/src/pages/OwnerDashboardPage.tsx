@@ -1,16 +1,20 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import {Calendar, ChefHat, ClipboardList, DollarSign, MapPin, Plus, Settings, Utensils} from "lucide-react";
+import {Calendar, ChefHat, ClipboardList, DollarSign, MapPin, Plus, Settings, Utensils,} from "lucide-react";
 import {Link} from "react-router";
 import {useMyRestaurant} from "../hooks/useMyRestaurant.ts";
 import {useState} from "react";
 import {createMenu} from "../hooks/useCreateMenu.ts";
+import {useRestaurantMenu} from "../hooks/useRestaurantMenu.ts";
 
 export default function OwnerDashboard() {
     const {data: restaurant, isLoading, isError} = useMyRestaurant();
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
-    const [hasMenu, setHasMenu] = useState<boolean>(false); // later fetched from backend
+
+    // ✅ Fetch menu from backend
+    const {data: menu, isLoading: menuLoading, isError: menuError, refetch} =
+        useRestaurantMenu(restaurant?.id.id || "");
 
     async function handleCreateMenu() {
         if (!restaurant) return;
@@ -19,7 +23,7 @@ export default function OwnerDashboard() {
             setMessage(null);
             await createMenu(restaurant.id.id);
             setMessage("✅ Menu created successfully!");
-            setHasMenu(true);
+            await refetch(); // refresh backend menu state
         } catch (err: any) {
             console.error(err);
             setMessage("❌ Failed to create menu. Please try again.");
@@ -29,18 +33,18 @@ export default function OwnerDashboard() {
     }
 
     // LOADING & ERROR
-    if (isLoading)
+    if (isLoading || menuLoading)
         return (
             <div className="min-h-screen flex items-center justify-center bg-background">
                 <p className="text-muted-foreground">Loading your restaurant...</p>
             </div>
         );
 
-    if (isError)
+    if (isError || menuError)
         return (
             <div className="min-h-screen flex items-center justify-center bg-background">
                 <p className="text-red-500">
-                    ⚠️ Failed to load your restaurant. Please try again later.
+                    ⚠️ Failed to load your restaurant or menu. Please try again later.
                 </p>
             </div>
         );
@@ -84,6 +88,8 @@ export default function OwnerDashboard() {
     const isOpen =
         restaurant.status === "OPEN_BY_SCHEDULE" ||
         restaurant.status === "OPEN_MANUALLY";
+
+    const hasMenu = !!menu; // true if menu exists in backend
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
@@ -136,15 +142,15 @@ export default function OwnerDashboard() {
                             className="w-full h-full object-cover"
                         />
                         <div className="absolute top-4 right-4">
-                          <span
-                              className={`px-3 py-1 rounded-full text-sm font-medium ${
-                                  isOpen
-                                      ? "bg-green-500/90 text-white"
-                                      : "bg-red-500/90 text-white"
-                              }`}
-                          >
-                            {isOpen ? "Open" : "Closed"}
-                          </span>
+              <span
+                  className={`px-3 py-1 rounded-full text-sm font-medium ${
+                      isOpen
+                          ? "bg-green-500/90 text-white"
+                          : "bg-red-500/90 text-white"
+                  }`}
+              >
+                {isOpen ? "Open" : "Closed"}
+              </span>
                         </div>
                     </div>
 
@@ -190,9 +196,9 @@ export default function OwnerDashboard() {
                                     key={day}
                                     className="flex items-center justify-between p-3 bg-muted rounded-lg"
                                 >
-                                <span className="font-medium capitalize">
-                                {day.toLowerCase()}
-                                </span>
+                  <span className="font-medium capitalize">
+                    {day.toLowerCase()}
+                  </span>
                                     <span
                                         className={
                                             hours === "CLOSED"
@@ -200,8 +206,8 @@ export default function OwnerDashboard() {
                                                 : "text-foreground"
                                         }
                                     >
-                                        {hours}
-                                    </span>
+                    {hours}
+                  </span>
                                 </div>
                             )
                         )}

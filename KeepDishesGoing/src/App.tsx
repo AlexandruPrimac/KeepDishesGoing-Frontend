@@ -1,6 +1,6 @@
 import './App.css'
 import HomePage from "./pages/HomePage.tsx";
-import RestaurantsPage from "./pages/RestaurantsPage.tsx";
+import RestaurantsForClientsPage from "./pages/RestaurantsForClientsPage.tsx";
 import {BrowserRouter, Route, Routes} from "react-router";
 import RestaurantPage from "./pages/RestaurantPage.tsx";
 import CreateRestaurantPage from "./pages/CreateRestaurantPage.tsx";
@@ -8,6 +8,7 @@ import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/RouteGuard.tsx";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import OwnerDashboardPage from "./pages/OwnerDashboardPage.tsx";
+import ManageMenuPage from "./pages/ManageMenuPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -19,10 +20,11 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<HomePage/>}/>
-                    <Route path="/restaurants" element={<RestaurantsPage/>}/>
+                    <Route path="/restaurants" element={<RestaurantsForClientsPage/>}/>
                     <Route path="/restaurant/:id" element={<RestaurantPage/>}/>
                     <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
                     <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
+                    <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>} />
                 </Routes>
             </BrowserRouter>
         </SecurityContextProvider>

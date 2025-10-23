@@ -5,7 +5,7 @@ import {useMemo, useState} from "react";
 import {useAllRestaurants} from "../hooks/useAllRestaurants.ts";
 import {Link} from "react-router";
 
-export default function RestaurantsPage() {
+export default function RestaurantsForClientsPage() {
     const {data: restaurants, isLoading, isError} = useAllRestaurants();
 
     // 🔍 Search and filters
