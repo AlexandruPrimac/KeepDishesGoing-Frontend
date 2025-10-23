@@ -218,9 +218,10 @@ export default function OwnerMenuPage() {
                         ) : (
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {Object.values(menu.dishes).map((dish: any) => (
-                                    <div
+                                    <Link
+                                        to={`/owner/restaurants/${restaurantId}/dishes/${dish.id.id}/edit`}
                                         key={dish.id.id}
-                                        className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
+                                        className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer block"
                                     >
                                         {/* Dish Image */}
                                         <div className="h-48 bg-muted relative">
@@ -268,10 +269,10 @@ export default function OwnerMenuPage() {
                                             </p>
 
                                         </div>
-                                    </div>
+                                    </Link>
                                 ))}
                             </div>
-                         )}
+                        )}
                     </div>
                 </section>
             </main>

@@ -9,6 +9,7 @@ import {RouteGuard} from "./components/RouteGuard.tsx";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import OwnerDashboardPage from "./pages/OwnerDashboardPage.tsx";
 import ManageMenuPage from "./pages/ManageMenuPage.tsx";
+import EditDishPage from "./pages/EditDishPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -25,6 +26,7 @@ function App() {
                     <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
                     <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
                     <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>} />
+                    <Route path="/owner/restaurants/:id/dishes/:dishId/edit" element={<RouteGuard><EditDishPage/></RouteGuard>} />
                 </Routes>
             </BrowserRouter>
         </SecurityContextProvider>
