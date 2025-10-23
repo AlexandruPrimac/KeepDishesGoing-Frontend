@@ -93,7 +93,7 @@ export default function EditDishPage() {
             <main className="flex-1 container mx-auto px-4 py-8 space-y-8">
                 <div className="flex items-center justify-between mb-8">
                     <Link
-                        to={`/owner/restaurants/${restaurantId}/menu`}
+                        to={`/owner/menu/${restaurantId}`}
                         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
                     >
                         <ArrowLeft className="h-4 w-4"/> Back to Menu

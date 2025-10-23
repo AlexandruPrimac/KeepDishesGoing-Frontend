@@ -1,18 +1,67 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import {Calendar, ChefHat, ClipboardList, DollarSign, MapPin, Plus, Settings, Utensils,} from "lucide-react";
+import {
+    Calendar,
+    ChefHat,
+    ClipboardList,
+    DollarSign,
+    MapPin,
+    Plus,
+    Power,
+    PowerOff,
+    Save,
+    Utensils,
+} from "lucide-react";
 import {Link} from "react-router";
 import {useMyRestaurant} from "../hooks/useMyRestaurant.ts";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {createMenu} from "../hooks/useCreateMenu.ts";
 import {useRestaurantMenu} from "../hooks/useRestaurantMenu.ts";
+import {useUpdateOpeningHours} from "../hooks/useUpdateOpeningHours.ts";
+import {useManuallyOpenRestaurant} from "../hooks/useManuallyOpenRestaurant.ts";
+import {useManuallyCloseRestaurant} from "../hooks/useManuallyCloseRestaurant.ts";
 
 export default function OwnerDashboard() {
-    const {data: restaurant, isLoading, isError} = useMyRestaurant();
+    const {data: restaurant, isLoading, isError, refetch: refetchRestaurant} = useMyRestaurant();
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
+    const [hours, setHours] = useState<Record<string, string>>({});
 
-    // ✅ Fetch menu from backend
+    const {mutateAsync: updateHours, isPending: savingHours} = useUpdateOpeningHours();
+    const {mutateAsync: openRestaurant, isPending: opening} = useManuallyOpenRestaurant();
+    const {mutateAsync: closeRestaurant, isPending: closing} = useManuallyCloseRestaurant();
+
+    useEffect(() => {
+        if (restaurant?.openingHours?.schedule) {
+            setHours({...restaurant.openingHours.schedule});
+        }
+    }, [restaurant]);
+
+    async function handleSaveHours(e: React.FormEvent) {
+        e.preventDefault();
+        if (!restaurant) return;
+        try {
+            await updateHours({restaurantId: restaurant.id.id, schedule: hours});
+            alert("✅ Opening hours updated!");
+            await refetchRestaurant();
+        } catch {
+            alert("❌ Failed to update opening hours.");
+        }
+    }
+
+    async function handleManual(action: "open" | "close") {
+        if (!restaurant) return;
+        try {
+            if (action === "open") await openRestaurant(restaurant.id.id);
+            else await closeRestaurant(restaurant.id.id);
+            alert(`✅ Restaurant ${action}ed successfully.`);
+            await refetchRestaurant();
+        } catch {
+            alert(`❌ Failed to ${action} restaurant.`);
+        }
+    }
+
+    // Fetch menu from backend
     const {data: menu, isLoading: menuLoading, isError: menuError, refetch} =
         useRestaurantMenu(restaurant?.id.id || "");
 
@@ -83,11 +132,10 @@ export default function OwnerDashboard() {
             </div>
         );
     }
-
     // ✅ Restaurant exists
     const isOpen =
         restaurant.status === "OPEN_BY_SCHEDULE" ||
-        restaurant.status === "OPEN_MANUALLY";
+        restaurant.status === "MANUALLY_OPEN";
 
     const hasMenu = !!menu; // true if menu exists in backend
 
@@ -176,43 +224,64 @@ export default function OwnerDashboard() {
                   </span>
                                 </div>
                             </div>
-                            <button className="p-2 hover:bg-muted rounded-lg transition-colors">
-                                <Settings className="h-5 w-5"/>
-                            </button>
                         </div>
                     </div>
                 </div>
 
-                {/* Weekly Schedule */}
-                <div className="border border-border rounded-lg p-6">
+                {/* Manual open/close */}
+                <div className="flex gap-3">
+                    <button
+                        onClick={() => handleManual("open")}
+                        disabled={opening}
+                        className="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 disabled:opacity-50"
+                    >
+                        <Power className="h-4 w-4"/> {opening ? "Opening..." : "Open Now"}
+                    </button>
+                    <button
+                        onClick={() => handleManual("close")}
+                        disabled={closing}
+                        className="inline-flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 disabled:opacity-50"
+                    >
+                        <PowerOff className="h-4 w-4"/> {closing ? "Closing..." : "Close Now"}
+                    </button>
+                </div>
+
+                {/* Opening hours editor */}
+                <section className="border border-border rounded-lg p-6">
                     <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                        <Calendar className="h-5 w-5"/>
-                        Weekly Schedule
+                        <Calendar className="h-5 w-5"/> Opening Hours
                     </h3>
-                    <div className="grid md:grid-cols-2 gap-3">
-                        {Object.entries(restaurant.openingHours.schedule).map(
-                            ([day, hours]) => (
+
+                    <form onSubmit={handleSaveHours} className="space-y-4">
+                        <div className="grid md:grid-cols-2 gap-3">
+                            {Object.entries(hours).map(([day, time]) => (
                                 <div
                                     key={day}
                                     className="flex items-center justify-between p-3 bg-muted rounded-lg"
                                 >
-                  <span className="font-medium capitalize">
-                    {day.toLowerCase()}
-                  </span>
-                                    <span
-                                        className={
-                                            hours === "CLOSED"
-                                                ? "text-muted-foreground"
-                                                : "text-foreground"
-                                        }
-                                    >
-                    {hours}
-                  </span>
+                                    <span className="font-medium capitalize">{day}</span>
+                                    <input
+                                        type="text"
+                                        value={time}
+                                        onChange={(e) => setHours({...hours, [day]: e.target.value})}
+                                        className="ml-4 w-40 p-1 border border-gray-300 rounded-md text-sm"
+                                    />
                                 </div>
-                            )
-                        )}
-                    </div>
-                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex justify-end">
+                            <button
+                                type="submit"
+                                disabled={savingHours}
+                                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
+                            >
+                                <Save className="h-4 w-4"/>
+                                {savingHours ? "Saving..." : "Save Changes"}
+                            </button>
+                        </div>
+                    </form>
+                </section>
             </main>
 
             <Footer/>

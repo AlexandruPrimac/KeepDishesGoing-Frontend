@@ -171,58 +171,67 @@ export default function RestaurantsForClientsPage() {
 
                     {!isLoading && filteredRestaurants.length > 0 && (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {filteredRestaurants.map((restaurant) => (
-                                <Link
-                                    key={restaurant.id.id}
-                                    to={`/restaurant/${restaurant.id.id}`} // navigate to detail page
-                                    className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
-                                >
-                                    <div className="h-48 bg-muted relative">
-                                        <img
-                                            src={restaurant.pictureUrl}
-                                            alt={restaurant.name}
-                                            className="w-full h-full object-cover"
-                                        />
-                                        <span
-                                            className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${
-                                                restaurant.status.startsWith("OPEN")
-                                                    ? "bg-green-500 text-white"
-                                                    : "bg-gray-400 text-white"
-                                            }`}
-                                        >
-                      {restaurant.status.replace("_BY_SCHEDULE", "")}
+                            {filteredRestaurants.map((restaurant) => {
+                                // ✅ Only show if open or closed (same logic as owner dashboard)
+                                const isOpen =
+                                    restaurant.status === "OPEN_BY_SCHEDULE" ||
+                                    restaurant.status === "MANUALLY_OPEN";
+
+                                return (
+                                    <Link
+                                        key={restaurant.id.id}
+                                        to={`/restaurant/${restaurant.id.id}`}
+                                        className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
+                                    >
+                                        <div className="h-48 bg-muted relative">
+                                            <img
+                                                src={restaurant.pictureUrl}
+                                                alt={restaurant.name}
+                                                className="w-full h-full object-cover"
+                                            />
+
+                                            {/* 🟢 / 🔴 Open-Closed Badge */}
+                                            <span
+                                                className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${
+                                                    isOpen
+                                                        ? "bg-green-500 text-white"
+                                                        : "bg-red-500 text-white"
+                                                }`}
+                                            >
+                  {isOpen ? "Open" : "Closed"}
+                </span>
+                                        </div>
+
+                                        <div className="p-6 space-y-3">
+                                            <div className="flex items-start justify-between">
+                                                <h3 className="text-xl font-semibold">{restaurant.name}</h3>
+                                                <span className="text-sm font-medium text-muted-foreground">
+                    {restaurant.priceCategory}
+                  </span>
+                                            </div>
+
+                                            <p className="text-sm text-muted-foreground flex items-center gap-1">
+                                                <Utensils className="h-4 w-4"/>
+                                                <span>{restaurant.cuisineType}</span>
+                                            </p>
+
+                                            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                                                <div className="flex items-center gap-1">
+                                                    <MapPin className="h-4 w-4"/>
+                                                    <span>
+                      {restaurant.address.city},{" "}
+                                                        {restaurant.address.street} {restaurant.address.number}
                     </span>
-                                    </div>
-
-                                    <div className="p-6 space-y-3">
-                                        <div className="flex items-start justify-between">
-                                            <h3 className="text-xl font-semibold">{restaurant.name}</h3>
-                                            <span className="text-sm font-medium text-muted-foreground">
-                        {restaurant.priceCategory}
-                      </span>
-                                        </div>
-
-                                        <p className="text-sm text-muted-foreground flex items-center gap-1">
-                                            <Utensils className="h-4 w-4"/>
-                                            <span>{restaurant.cuisineType}</span>
-                                        </p>
-
-                                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                                            <div className="flex items-center gap-1">
-                                                <MapPin className="h-4 w-4"/>
-                                                <span>
-                          {restaurant.address.city},{" "}
-                                                    {restaurant.address.street} {restaurant.address.number}
-                        </span>
-                                            </div>
-                                            <div className="flex items-center gap-1">
-                                                <Clock className="h-4 w-4"/>
-                                                <span>{restaurant.preparationTimeMinutes} min</span>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    <Clock className="h-4 w-4"/>
+                                                    <span>{restaurant.preparationTimeMinutes} min</span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </Link>
-                            ))}
+                                    </Link>
+                                );
+                            })}
                         </div>
                     )}
                 </div>

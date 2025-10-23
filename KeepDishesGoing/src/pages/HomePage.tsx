@@ -183,7 +183,7 @@ export default function HomePage() {
                                 Start Ordering
                             </Link>
                             <Link
-                                to="/owner"
+                                to="/owner/dashboard"
                                 className="inline-flex items-center justify-center rounded-lg border-2 border-white/20 text-white px-8 py-4 text-lg font-medium hover:bg-white/10 transition-colors"
                             >
                                 <ChefHat className="mr-2 h-5 w-5" />
