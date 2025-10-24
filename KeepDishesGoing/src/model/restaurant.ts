@@ -30,5 +30,26 @@ export function mapRestaurantDto(dto: RestaurantDto): Restaurant {
         ? (dto.status as Restaurant["status"])
         : "CLOSED";
 
-    return { ...dto, status };
+    return {...dto, status};
 }
+
+export type RestaurantCreateDto = {
+    id: { id: string };
+    ownerId: { id: string };
+    name: string;
+    address: {
+        street: string;
+        number: string;
+        postalCode: string;
+        city: string;
+    };
+    contactEmail: string;
+    pictureUrl: string;
+    cuisineType: string;
+    priceCategory: string;
+    preparationTimeMinutes: number;
+    openingHours: {
+        schedule: Record<string, string>;
+    };
+    status: "OPEN_BY_SCHEDULE" | "MANUALLY_OPEN" | "CLOSED";
+};

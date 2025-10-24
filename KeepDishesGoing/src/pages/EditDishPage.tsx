@@ -27,7 +27,7 @@ export default function EditDishPage() {
     const {mutateAsync: editDish, isPending} = useEditDish();
 
     // dish state
-    const { mutateAsync: changeDishState, isPending: isChangingState } = useDishState();
+    const {mutateAsync: changeDishState, isPending: isChangingState} = useDishState();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -215,7 +215,7 @@ export default function EditDishPage() {
                 <div className="flex items-center gap-4">
                     <button
                         onClick={() =>
-                            changeDishState({ restaurantId: restaurantId!, dishId: dishId!, action: "publish" })
+                            changeDishState({restaurantId: restaurantId!, dishId: dishId!, action: "publish"})
                         }
                         disabled={isChangingState || dish?.state === "PUBLISHED"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
@@ -224,13 +224,13 @@ export default function EditDishPage() {
                                 : "bg-gray-200 hover:bg-green-500 hover:text-white"
                         }`}
                     >
-                        <CheckCircle className="h-4 w-4" />
+                        <CheckCircle className="h-4 w-4"/>
                         Published
                     </button>
 
                     <button
                         onClick={() =>
-                            changeDishState({ restaurantId: restaurantId!, dishId: dishId!, action: "unpublish" })
+                            changeDishState({restaurantId: restaurantId!, dishId: dishId!, action: "unpublish"})
                         }
                         disabled={isChangingState || dish?.state === "UNPUBLISHED"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
@@ -239,13 +239,13 @@ export default function EditDishPage() {
                                 : "bg-gray-200 hover:bg-blue-500 hover:text-white"
                         }`}
                     >
-                        <XCircle className="h-4 w-4" />
+                        <XCircle className="h-4 w-4"/>
                         Unpublished
                     </button>
 
                     <button
                         onClick={() =>
-                            changeDishState({ restaurantId: restaurantId!, dishId: dishId!, action: "outOfStock" })
+                            changeDishState({restaurantId: restaurantId!, dishId: dishId!, action: "outOfStock"})
                         }
                         disabled={isChangingState || dish?.state === "OUT_OF_STOCK"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
@@ -254,7 +254,7 @@ export default function EditDishPage() {
                                 : "bg-gray-200 hover:bg-yellow-400 hover:text-white"
                         }`}
                     >
-                        <AlertTriangle className="h-4 w-4" />
+                        <AlertTriangle className="h-4 w-4"/>
                         Out of Stock
                     </button>
                 </div>

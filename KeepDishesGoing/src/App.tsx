@@ -17,19 +17,20 @@ function App() {
 
     return (
         <QueryClientProvider client={queryClient}>
-        <SecurityContextProvider>
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<HomePage/>}/>
-                    <Route path="/restaurants" element={<RestaurantsForClientsPage/>}/>
-                    <Route path="/restaurant/:id" element={<RestaurantPage/>}/>
-                    <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
-                    <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
-                    <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>} />
-                    <Route path="/owner/restaurants/:id/dishes/:dishId/edit" element={<RouteGuard><EditDishPage/></RouteGuard>} />
-                </Routes>
-            </BrowserRouter>
-        </SecurityContextProvider>
+            <SecurityContextProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path="/" element={<HomePage/>}/>
+                        <Route path="/restaurants" element={<RestaurantsForClientsPage/>}/>
+                        <Route path="/restaurant/:id" element={<RestaurantPage/>}/>
+                        <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
+                        <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
+                        <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>}/>
+                        <Route path="/owner/restaurants/:id/dishes/:dishId/edit"
+                               element={<RouteGuard><EditDishPage/></RouteGuard>}/>
+                    </Routes>
+                </BrowserRouter>
+            </SecurityContextProvider>
         </QueryClientProvider>
     )
 }

@@ -1,8 +1,7 @@
-
-import type { Dish } from "../model/dish.ts";
+import type {Dish} from "../model/dish.ts";
 import PublicDishCard from "./PublicDishCard.tsx";
 
-export default function RestaurantMenuSection({ dishes }: { dishes: Dish[] }) {
+export default function RestaurantMenuSection({dishes}: { dishes: Dish[] }) {
     if (!dishes || dishes.length === 0) {
         return (
             <div className="text-muted-foreground text-center">
@@ -18,7 +17,7 @@ export default function RestaurantMenuSection({ dishes }: { dishes: Dish[] }) {
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {dishes.map((dish) => (
-                        <PublicDishCard key={dish.id.id} dish={dish} />
+                        <PublicDishCard key={dish.id.id} dish={dish}/>
                     ))}
                 </div>
             </div>

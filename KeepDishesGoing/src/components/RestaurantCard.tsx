@@ -1,11 +1,11 @@
-import { Clock, MapPin, Utensils } from "lucide-react";
-import { Link } from "react-router";
+import {Clock, MapPin, Utensils} from "lucide-react";
+import {Link} from "react-router";
 
 interface RestaurantCardProps {
     restaurant: any; // You can replace this with your Restaurant model
 }
 
-export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
+export default function RestaurantCard({restaurant}: RestaurantCardProps) {
     const isOpen =
         restaurant.status === "OPEN_BY_SCHEDULE" || restaurant.status === "MANUALLY_OPEN";
 
@@ -38,20 +38,20 @@ export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
                 </div>
 
                 <p className="text-sm text-muted-foreground flex items-center gap-1">
-                    <Utensils className="h-4 w-4" />
+                    <Utensils className="h-4 w-4"/>
                     <span>{restaurant.cuisineType}</span>
                 </p>
 
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
-                        <MapPin className="h-4 w-4" />
+                        <MapPin className="h-4 w-4"/>
                         <span>
               {restaurant.address.city}, {restaurant.address.street}{" "}
                             {restaurant.address.number}
             </span>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4" />
+                        <Clock className="h-4 w-4"/>
                         <span>{restaurant.preparationTimeMinutes} min</span>
                     </div>
                 </div>

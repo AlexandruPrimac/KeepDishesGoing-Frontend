@@ -1,4 +1,4 @@
-import { Timer } from "lucide-react";
+import {Timer} from "lucide-react";
 
 interface RestaurantFiltersProps {
     selectedCuisine: string;
@@ -54,7 +54,7 @@ export default function RestaurantFilters({
                 {/* Prep Time Slider */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-6">
                     <div className="flex items-center gap-2 text-muted-foreground">
-                        <Timer className="h-4 w-4" />
+                        <Timer className="h-4 w-4"/>
                         <span className="text-sm font-medium">
               Max Preparation Time:{" "}
                             <span className="text-foreground font-semibold">{maxPrepTime} min</span>

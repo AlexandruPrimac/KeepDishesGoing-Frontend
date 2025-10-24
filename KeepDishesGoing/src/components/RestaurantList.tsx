@@ -34,7 +34,7 @@ export default function RestaurantList({
     return (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {restaurants.map((restaurant) => (
-                <RestaurantCard key={restaurant.id.id} restaurant={restaurant} />
+                <RestaurantCard key={restaurant.id.id} restaurant={restaurant}/>
             ))}
         </div>
     );

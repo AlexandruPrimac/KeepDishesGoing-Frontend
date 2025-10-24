@@ -11,7 +11,7 @@ import CreateOrManageMenuButton from "../components/CreateOrManageMenuButton";
 import RestaurantOverview from "../components/RestaurantOverview";
 import ManualControls from "../components/ManualControls";
 import OpeningHoursForm from "../components/OpeningHoursForm";
-import {createMenu} from "../hooks/useCreateMenu";
+import {useCreateMenu} from "../hooks/useCreateMenu";
 import {mapRestaurantDto} from "../model/restaurant.ts";
 
 export default function OwnerDashboard() {
@@ -23,6 +23,7 @@ export default function OwnerDashboard() {
     const {mutateAsync: updateHours, isPending: savingHours} = useUpdateOpeningHours();
     const {mutateAsync: openRestaurant, isPending: opening} = useManuallyOpenRestaurant();
     const {mutateAsync: closeRestaurant, isPending: closing} = useManuallyCloseRestaurant();
+    const {mutateAsync: createMenu} = useCreateMenu();
 
     useEffect(() => {
         if (restaurant?.openingHours?.schedule) {

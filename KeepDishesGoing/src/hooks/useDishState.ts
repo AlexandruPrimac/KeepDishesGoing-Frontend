@@ -1,18 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "../services/api.ts";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
+import {updateDishState} from "../services/dishService";
 
 export function useDishState() {
     const queryClient = useQueryClient();
-
-    const patchDishState = async (
-        restaurantId: string,
-        dishId: string,
-        action: "publish" | "unpublish" | "outOfStock"
-    ) => {
-        await api.patch(
-            `/api/restaurants/${restaurantId}/menu/dishes/${dishId}/${action}`
-        );
-    };
 
     return useMutation({
         mutationFn: ({
@@ -23,9 +13,10 @@ export function useDishState() {
             restaurantId: string;
             dishId: string;
             action: "publish" | "unpublish" | "outOfStock";
-        }) => patchDishState(restaurantId, dishId, action),
+        }) => updateDishState(restaurantId, dishId, action),
+
         onSuccess: (_, variables) => {
-            // ✅ Refresh dish data after state change
+            // ✅ Re-fetch this dish’s data
             queryClient.invalidateQueries({
                 queryKey: ["dish", variables.restaurantId, variables.dishId],
             });

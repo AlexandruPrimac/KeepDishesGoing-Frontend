@@ -1,13 +1,16 @@
-import {useMutation} from "@tanstack/react-query";
-import {api} from "../services/api.ts";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
+import {manuallyCloseRestaurant} from "../services/restaurantService";
 
 export function useManuallyCloseRestaurant() {
+    const queryClient = useQueryClient();
+
     return useMutation({
-        mutationFn: async (restaurantId: string) => {
-            const response = await api.patch(
-                `/api/restaurants/${restaurantId}/close`
-            );
-            return response.data;
+        mutationFn: (restaurantId: string) => manuallyCloseRestaurant(restaurantId),
+
+        onSuccess: (_, restaurantId) => {
+            // Optionally refresh the restaurant data after closing
+            queryClient.invalidateQueries({queryKey: ["myRestaurant"]});
+            queryClient.invalidateQueries({queryKey: ["restaurant", restaurantId]});
         },
     });
 }

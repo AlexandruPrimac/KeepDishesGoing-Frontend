@@ -1,79 +1,63 @@
-import {type PropsWithChildren, useEffect, useState, useRef} from 'react'
-import SecurityContext from './SecurityContext'
-import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from '../services/auth'
-import {isExpired} from 'react-jwt'
-import Keycloak from 'keycloak-js'
-import type {User} from "../model/user.ts"
+import {type PropsWithChildren, useEffect, useRef, useState} from "react";
+import SecurityContext from "./SecurityContext";
+import Keycloak from "keycloak-js";
+import {isExpired} from "react-jwt";
+import type {User} from "../model/user";
 
-
+// Create Keycloak instance from environment
 const keycloakConfig = {
     url: import.meta.env.VITE_KC_URL,
     realm: import.meta.env.VITE_KC_REALM,
     clientId: import.meta.env.VITE_KC_CLIENT_ID,
-}
+};
 
-export const keycloak: Keycloak = new Keycloak(keycloakConfig)
+export const keycloak: Keycloak = new Keycloak(keycloakConfig);
 
 export default function SecurityContextProvider({children}: PropsWithChildren) {
-    const [loggedInUser, setLoggedInUser] = useState<User | undefined>(undefined)
-    const [isInitialised, setIsInitialised] = useState(false)
-    const didInit = useRef(false)
+    const [loggedInUser, setLoggedInUser] = useState<User | undefined>(undefined);
+    const [isInitialised, setIsInitialised] = useState(false);
+    const didInit = useRef(false);
 
     useEffect(() => {
-        // Prevent double initialization in React StrictMode
-        if (didInit.current) return
-        didInit.current = true
+        if (didInit.current) return;
+        didInit.current = true;
 
-        keycloak.init({onLoad: 'check-sso'})
+        // Initialize Keycloak session
+        keycloak.init({onLoad: "check-sso"});
 
-        // Set up event handlers inside useEffect
-        keycloak.onReady = () => {
-            setIsInitialised(true)
-        }
+        keycloak.onReady = () => setIsInitialised(true);
 
-        keycloak.onAuthSuccess = () => {
-            addAccessTokenToAuthHeader(keycloak.token)
-            updateUserFromToken()
-        }
+        keycloak.onAuthSuccess = updateUserFromToken;
+        keycloak.onAuthLogout = () => setLoggedInUser(undefined);
+        keycloak.onAuthError = () => setLoggedInUser(undefined);
 
-        keycloak.onAuthLogout = () => {
-            removeAccessTokenFromAuthHeader()
-        }
+        keycloak.onTokenExpired = async () => {
+            try {
+                await keycloak.updateToken(-1);
+                updateUserFromToken();
+            } catch (err) {
+                console.warn("⚠️ Failed to refresh token:", err);
+            }
+        };
+    }, []);
 
-        keycloak.onAuthError = () => {
-            removeAccessTokenFromAuthHeader()
-        }
-
-        keycloak.onTokenExpired = () => {
-            keycloak.updateToken(-1).then(function () {
-                addAccessTokenToAuthHeader(keycloak.token)
-                updateUserFromToken()
-            })
-        }
-    }, [])
-
+    // --- Keycloak Helpers ---
     function login() {
-        keycloak.login()
+        keycloak.login();
     }
 
     function isAuthenticated() {
-        if (keycloak.token) return !isExpired(keycloak.token)
-        else return false
+        return keycloak.token ? !isExpired(keycloak.token) : false;
     }
 
     function updateUserFromToken() {
-        if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return
+        if (!keycloak.idTokenParsed || !keycloak.tokenParsed) return;
 
-        const name = keycloak.idTokenParsed.given_name
-        const realmRoles =
-            keycloak.tokenParsed.realm_access?.roles ?? []
+        const name = keycloak.idTokenParsed.given_name || keycloak.idTokenParsed.preferred_username;
+        const roles = keycloak.tokenParsed.realm_access?.roles ?? [];
 
-        setLoggedInUser({
-            name,
-            roles: realmRoles,
-        })
+        setLoggedInUser({name, roles});
     }
-
 
     return (
         <SecurityContext.Provider
@@ -86,5 +70,5 @@ export default function SecurityContextProvider({children}: PropsWithChildren) {
         >
             {children}
         </SecurityContext.Provider>
-    )
+    );
 }

@@ -1,7 +1,7 @@
-import { Clock, DollarSign, Mail, MapPin, Utensils } from "lucide-react";
-import type { Restaurant } from "../models/Restaurant";
+import {Clock, DollarSign, Mail, MapPin, Utensils} from "lucide-react";
+import type {Restaurant} from "../models/Restaurant";
 
-export default function RestaurantHeader({ restaurant }: { restaurant: Restaurant }) {
+export default function RestaurantHeader({restaurant}: { restaurant: Restaurant }) {
     const isOpen =
         restaurant.status === "OPEN_BY_SCHEDULE" ||
         restaurant.status === "OPEN_MANUALLY";
@@ -36,11 +36,11 @@ export default function RestaurantHeader({ restaurant }: { restaurant: Restauran
 
                             <div className="text-muted-foreground space-y-2">
                                 <div className="flex items-center gap-2">
-                                    <Utensils className="h-4 w-4" />
+                                    <Utensils className="h-4 w-4"/>
                                     <span>{restaurant.cuisineType}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <DollarSign className="h-4 w-4" />
+                                    <DollarSign className="h-4 w-4"/>
                                     <span>{restaurant.priceCategory}</span>
                                 </div>
                             </div>
@@ -48,7 +48,7 @@ export default function RestaurantHeader({ restaurant }: { restaurant: Restauran
                             {/* Contact */}
                             <div className="text-muted-foreground space-y-2">
                                 <div className="flex items-center gap-2">
-                                    <Mail className="h-4 w-4" />
+                                    <Mail className="h-4 w-4"/>
                                     <span>
                     Contact:{" "}
                                         <a
@@ -61,7 +61,7 @@ export default function RestaurantHeader({ restaurant }: { restaurant: Restauran
                                 </div>
 
                                 <div className="flex items-center gap-2 text-sm">
-                                    <MapPin className="h-4 w-4" />
+                                    <MapPin className="h-4 w-4"/>
                                     <span>
                     {restaurant.address.street} {restaurant.address.number},{" "}
                                         {restaurant.address.postalCode} {restaurant.address.city}
@@ -72,11 +72,11 @@ export default function RestaurantHeader({ restaurant }: { restaurant: Restauran
                             {/* Prep time + city */}
                             <div className="flex flex-wrap gap-4 text-sm">
                                 <div className="flex items-center gap-2">
-                                    <Clock className="h-4 w-4 text-muted-foreground" />
+                                    <Clock className="h-4 w-4 text-muted-foreground"/>
                                     <span>Avg prep: {restaurant.preparationTimeMinutes} min</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <MapPin className="h-4 w-4 text-muted-foreground" />
+                                    <MapPin className="h-4 w-4 text-muted-foreground"/>
                                     <span>{restaurant.address.city}</span>
                                 </div>
                             </div>

@@ -1,14 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
-import {api} from "../services/api.ts";
-
+import {useQuery} from "@tanstack/react-query";
+import {fetchRestaurantMenu} from "../services/menuService";
+import type {MenuDto} from "../model/menu"; // optional
 
 export function useRestaurantMenu(id: string) {
-    return useQuery({
+    return useQuery<MenuDto>({
         queryKey: ["restaurantMenu", id],
-        queryFn: async () => {
-            const response = await api.get(`/api/restaurants/${id}/menu`);
-            return response.data;
-        },
-        enabled: !!id,
+        queryFn: () => fetchRestaurantMenu(id),
+        enabled: !!id, // only fetch when restaurantId exists
     });
 }

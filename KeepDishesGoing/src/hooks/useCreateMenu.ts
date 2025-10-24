@@ -1,9 +1,14 @@
-import {api} from "../services/api.ts";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
+import {createMenu} from "../services/menuService.ts";
 
+export function useCreateMenu() {
+    const queryClient = useQueryClient();
 
-export async function createMenu(restaurantId: string) {
-    const response = await api.post(`/api/restaurants/${restaurantId}/menu/create`, {
-        dishes: {}, // send empty dish map
+    return useMutation({
+        mutationFn: (restaurantId: string) => createMenu(restaurantId),
+        onSuccess: (_, restaurantId) => {
+            // ✅ Invalidate the restaurant’s menu cache so it refetches fresh
+            queryClient.invalidateQueries({queryKey: ["menu", restaurantId]});
+        },
     });
-    return response.data;
 }

@@ -1,4 +1,5 @@
-import { Utensils } from "lucide-react"
+import {Utensils} from "lucide-react"
+
 export default function Footer() {
     return (
         <footer className="border-t border-border py-12">
@@ -6,10 +7,11 @@ export default function Footer() {
                 <div className="grid md:grid-cols-4 gap-8">
                     <div className="space-y-4">
                         <div className="flex items-center gap-2">
-                            <Utensils className="h-6 w-6" />
+                            <Utensils className="h-6 w-6"/>
                             <span className="text-lg font-serif font-semibold">KDG</span>
                         </div>
-                        <p className="text-sm text-muted-foreground">Connecting fine dining with discerning customers since 2025</p>
+                        <p className="text-sm text-muted-foreground">Connecting fine dining with discerning customers
+                            since 2025</p>
                     </div>
 
                     <div>

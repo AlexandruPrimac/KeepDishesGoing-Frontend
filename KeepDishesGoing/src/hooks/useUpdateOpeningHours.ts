@@ -1,20 +1,14 @@
 import {useMutation} from "@tanstack/react-query";
-import {api} from "../services/api.ts";
+import {updateRestaurantOpeningHours} from "../services/restaurantService";
 
 export function useUpdateOpeningHours() {
     return useMutation({
-        mutationFn: async ({
-                               restaurantId,
-                               schedule,
-                           }: {
+        mutationFn: ({
+                         restaurantId,
+                         schedule,
+                     }: {
             restaurantId: string;
             schedule: Record<string, string>;
-        }) => {
-            const response = await api.put(
-                `/api/restaurants/${restaurantId}/opening-hours`,
-                { schedule }
-            );
-            return response.data;
-        },
+        }) => updateRestaurantOpeningHours(restaurantId, schedule),
     });
 }

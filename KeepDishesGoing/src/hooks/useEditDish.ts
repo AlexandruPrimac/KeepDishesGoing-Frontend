@@ -1,29 +1,25 @@
-import {useMutation} from "@tanstack/react-query";
-import {api} from "../services/api.ts";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 
-export type EditDishRequest = {
-    name: string;
-    description: string;
-    price: number;
-    pictureUrl: string;
-};
+import {editDish} from "../services/dishService";
+import type {DishEditDto} from "../model/dish.ts";
 
 export function useEditDish() {
+    const queryClient = useQueryClient();
+
     return useMutation({
-        mutationFn: async ({
-                               restaurantId,
-                               dishId,
-                               payload,
-                           }: {
+        mutationFn: ({
+                         restaurantId,
+                         dishId,
+                         payload,
+                     }: {
             restaurantId: string;
             dishId: string;
-            payload: EditDishRequest;
-        }) => {
-            const response = await api.patch(
-                `/api/restaurants/${restaurantId}/menu/dishes/${dishId}/edit`,
-                payload
-            );
-            return response.data;
+            payload: DishEditDto;
+        }) => editDish(restaurantId, dishId, payload),
+
+        onSuccess: (_, {restaurantId, dishId}) => {
+            // Refresh the dish data after edit
+            queryClient.invalidateQueries({queryKey: ["dish", restaurantId, dishId]});
         },
     });
 }

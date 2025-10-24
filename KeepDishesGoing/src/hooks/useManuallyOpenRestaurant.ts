@@ -1,13 +1,12 @@
-import {useMutation} from "@tanstack/react-query";
-import {api} from "../services/api.ts";
+import {manuallyOpenRestaurant} from "../services/restaurantService";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 
 export function useManuallyOpenRestaurant() {
+    const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: async (restaurantId: string) => {
-            const response = await api.patch(
-                `/api/restaurants/${restaurantId}/open`
-            );
-            return response.data;
+        mutationFn: (restaurantId: string) => manuallyOpenRestaurant(restaurantId),
+        onSuccess: (_, restaurantId) => {
+            queryClient.invalidateQueries({queryKey: ["restaurant", restaurantId]});
         },
     });
 }

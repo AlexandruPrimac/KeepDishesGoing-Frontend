@@ -1,29 +1,15 @@
 import {useMutation} from "@tanstack/react-query";
-import {api} from "../services/api.ts";
-
-type DishAction = {
-    dishId: number;
-    type: "PUBLISH" | "UNPUBLISH";
-};
-
-export type ScheduleRequest = {
-    runAt: string; // ISO datetime
-    actions: DishAction[];
-};
+import type {ScheduleRequest} from "../services/scheduleService";
+import {scheduleDishPublish} from "../services/scheduleService";
 
 export function useSchedulePublish() {
     return useMutation({
-        mutationFn: async ({
-                               restaurantId,
-                               schedule,
-                           }: {
+        mutationFn: ({
+                         restaurantId,
+                         schedule,
+                     }: {
             restaurantId: string;
             schedule: ScheduleRequest;
-        }) => {
-            await api.post(
-                `/api/restaurants/${restaurantId}/menu/dishes/schedule-publish`,
-                schedule
-            );
-        },
+        }) => scheduleDishPublish(restaurantId, schedule),
     });
 }
