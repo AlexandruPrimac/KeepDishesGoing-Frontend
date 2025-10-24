@@ -1,7 +1,7 @@
 import {useForm} from "react-hook-form";
-import Navbar from "../components/pageEssentials/Navbar.tsx";
+import Navbar from "../components/common/Navbar.tsx";
 import {Calendar, ChefHat, Clock, ImageIcon, Mail, MapPin, Utensils} from "lucide-react";
-import Footer from "../components/pageEssentials/Footer.tsx";
+import Footer from "../components/common/Footer.tsx";
 import {useState} from "react";
 import {useCreateRestaurant} from "../hooks/restaurant/useCreateRestaurant.ts";
 import type {RestaurantCreateDto} from "../model/restaurant.ts";
@@ -44,7 +44,7 @@ export default function CreateRestaurantPage() {
             pictureUrl: data.pictureUrl,
             cuisineType: data.cuisineType.toUpperCase(),
             priceCategory: data.priceCategory.toUpperCase(),
-            preparationTimeMinutes: data.preparationMinutes, // ✅ fixed
+            preparationTimeMinutes: data.preparationMinutes,
             openingHours: {
                 schedule: {
                     MONDAY: data.monday || "CLOSED",

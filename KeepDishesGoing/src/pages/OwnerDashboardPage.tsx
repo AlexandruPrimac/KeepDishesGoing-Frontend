@@ -1,5 +1,5 @@
-import Navbar from "../components/pageEssentials/Navbar.tsx";
-import Footer from "../components/pageEssentials/Footer.tsx";
+import Navbar from "../components/common/Navbar.tsx";
+import Footer from "../components/common/Footer.tsx";
 import {useMyRestaurant} from "../hooks/restaurant/useMyRestaurant.ts";
 import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
 import {useUpdateOpeningHours} from "../hooks/restaurant/useUpdateOpeningHours.ts";

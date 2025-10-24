@@ -54,3 +54,18 @@ export type RestaurantCreateDto = {
     };
     status?: "OPEN_BY_SCHEDULE" | "MANUALLY_OPEN" | "CLOSED"; // optional
 };
+
+export const cuisineTypes = [
+    "All Cuisines",
+    "Italian",
+    "Mexican",
+    "Indian",
+    "Japanese",
+    "Chinese",
+    "French",
+    "German",
+    "Spanish",
+    "Portuguese",
+    "English",
+    "Other",
+];

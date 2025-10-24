@@ -48,7 +48,7 @@ export async function fetchMyRestaurant(): Promise<RestaurantDto | null> {
 }
 
 /**
-* Fetch a restaurant by its ID.
+ * Fetch a restaurant by its ID.
  */
 export async function fetchRestaurantById(id: string): Promise<RestaurantDto> {
     const res = await api.get(`/api/restaurants/restaurant/${id}`);
@@ -63,6 +63,29 @@ export async function updateRestaurantOpeningHours(
     schedule: Record<string, string>
 ) {
     const res = await api.put(`/api/restaurants/${restaurantId}/opening-hours`, {schedule});
+    return res.data;
+}
+
+/**
+ * Fetch filtered restaurants (calls backend `/filter`)
+ */
+export async function fetchFilteredRestaurants(
+    cuisine?: string,
+    priceCategory?: string,
+    maxPreparationMinutes?: number
+): Promise<RestaurantDto[]> {
+    const params = new URLSearchParams();
+
+    if (cuisine && cuisine !== "All Cuisines") params.append("cuisine", cuisine);
+    if (priceCategory && priceCategory !== "All Prices") params.append("priceCategory", priceCategory);
+    if (maxPreparationMinutes) params.append("maxPreparationMinutes", String(maxPreparationMinutes));
+
+    const queryString = params.toString();
+    const url = queryString
+        ? `/api/restaurants/filter?${queryString}`
+        : `/api/restaurants/filter`;
+
+    const res = await api.get<RestaurantDto[]>(url);
     return res.data;
 }
 

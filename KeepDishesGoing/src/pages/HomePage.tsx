@@ -1,6 +1,6 @@
-import Navbar from "../components/pageEssentials/Navbar.tsx";
-import Hero from "../components/pageEssentials/Hero.tsx";
-import Footer from "../components/pageEssentials/Footer.tsx";
+import Navbar from "../components/common/Navbar.tsx";
+import Hero from "../components/common/Hero.tsx";
+import Footer from "../components/common/Footer.tsx";
 import {ChefHat, Clock, Shield, Users} from "lucide-react";
 import {Link} from "react-router";
 import {HashLink} from "react-router-hash-link"
