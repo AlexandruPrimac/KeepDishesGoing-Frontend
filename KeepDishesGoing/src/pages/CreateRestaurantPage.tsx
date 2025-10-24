@@ -4,6 +4,7 @@ import {Calendar, ChefHat, Clock, ImageIcon, Mail, MapPin, Utensils} from "lucid
 import Footer from "../components/pageEssentials/Footer.tsx";
 import {useState} from "react";
 import {useCreateRestaurant} from "../hooks/restaurant/useCreateRestaurant.ts";
+import type {RestaurantCreateDto} from "../model/restaurant.ts";
 
 type RestaurantFormData = {
     name: string;
@@ -31,7 +32,7 @@ export default function CreateRestaurantPage() {
     const createRestaurant = useCreateRestaurant();
 
     const onSubmit = async (data: RestaurantFormData) => {
-        const payload = {
+        const payload: RestaurantCreateDto = {
             name: data.name,
             address: {
                 street: data.street,
@@ -43,7 +44,7 @@ export default function CreateRestaurantPage() {
             pictureUrl: data.pictureUrl,
             cuisineType: data.cuisineType.toUpperCase(),
             priceCategory: data.priceCategory.toUpperCase(),
-            preparationTime: {minutes: data.preparationMinutes},
+            preparationTimeMinutes: data.preparationMinutes, // ✅ fixed
             openingHours: {
                 schedule: {
                     MONDAY: data.monday || "CLOSED",

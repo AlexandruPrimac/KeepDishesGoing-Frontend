@@ -8,7 +8,7 @@ import RestaurantHeader from "../components/restaurant/RestaurantHeader.tsx";
 import RestaurantMenuSection from "../components/restaurant/RestaurantMenuSection.tsx";
 import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
 import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
-import type {Dish} from "../model/dish.ts";
+import {type Dish, mapDishDto} from "../model/dish.ts";
 
 
 export default function RestaurantPage() {
@@ -22,7 +22,7 @@ export default function RestaurantPage() {
     if (isError || !restaurant)
         return <ErrorScreen message="Failed to load restaurant data."/>;
 
-    const dishes: Dish[] = Object.values(menu?.dishes || {});
+    const dishes: Dish[] = Object.values(menu?.dishes || {}).map(mapDishDto);
 
     return (
         <div className="min-h-screen flex flex-col">
