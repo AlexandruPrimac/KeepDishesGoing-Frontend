@@ -1,6 +1,6 @@
 import {Link} from "react-router";
 import {Utensils} from "lucide-react";
-import type {Dish} from "../model/dish.ts";
+import type {Dish} from "../../model/dish.ts";
 
 interface DishCardProps {
     dish: Dish;

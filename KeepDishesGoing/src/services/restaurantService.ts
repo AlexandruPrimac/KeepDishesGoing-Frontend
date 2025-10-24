@@ -1,34 +1,42 @@
 import {api} from "./api";
 import type {RestaurantCreateDto, RestaurantDto} from "../model/restaurant.ts";
 
-
-// Get every restaurant
-export async function fetchAllRestaurants() {
-    const response = await api.get("/api/restaurants/all");
-    return response.data;
-}
-
-// Create a restaurant
+/**
+ * Create a restaurant
+ */
 export async function createRestaurant(payload: RestaurantCreateDto) {
     const res = await api.post("/api/restaurants/create", payload);
     return res.data;
 }
 
-// Manually close a restaurant.
+/**
+ * Get every restaurant
+ */
+export async function fetchAllRestaurants() {
+    const response = await api.get("/api/restaurants/all");
+    return response.data;
+}
+
+/**
+ * Manually close a restaurant.
+ */
 export async function manuallyCloseRestaurant(restaurantId: string) {
     const res = await api.patch(`/api/restaurants/${restaurantId}/close`);
     return res.data;
 }
 
-// Manually open a restaurant.
+/**
+ * Manually open a restaurant.
+ */
 export async function manuallyOpenRestaurant(restaurantId: string) {
     const res = await api.patch(`/api/restaurants/${restaurantId}/open`);
     return res.data;
 }
 
-
-// Fetch the current owner's restaurant.
-// Returns null if the user has no restaurant yet (404).
+/**
+ * Fetch the current owner's restaurant.
+ * Returns null if the user has no restaurant yet (404).
+ */
 export async function fetchMyRestaurant(): Promise<RestaurantDto | null> {
     try {
         const res = await api.get("/api/restaurants/my");
@@ -39,12 +47,13 @@ export async function fetchMyRestaurant(): Promise<RestaurantDto | null> {
     }
 }
 
-// Fetch a restaurant by its ID.
+/**
+* Fetch a restaurant by its ID.
+ */
 export async function fetchRestaurantById(id: string): Promise<RestaurantDto> {
     const res = await api.get(`/api/restaurants/restaurant/${id}`);
     return res.data;
 }
-
 
 /**
  * Update the opening hours (schedule) of a restaurant.

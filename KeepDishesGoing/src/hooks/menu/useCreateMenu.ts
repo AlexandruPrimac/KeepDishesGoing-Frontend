@@ -1,5 +1,5 @@
 import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {createMenu} from "../services/menuService.ts";
+import {createMenu} from "../../services/menuService.ts";
 
 export function useCreateMenu() {
     const queryClient = useQueryClient();

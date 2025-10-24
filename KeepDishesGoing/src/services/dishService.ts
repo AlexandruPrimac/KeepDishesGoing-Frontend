@@ -1,8 +1,9 @@
 import {api} from "./api";
 import type {Dish, DishDto, DishEditDto} from "../model/dish";
 
-
-// Create a dish
+/**
+ * Create a dish
+ */
 export async function createDish(restaurantId: string, dishData: Dish) {
     const response = await api.post(
         `/api/restaurants/${restaurantId}/menu/dish/create`,
@@ -11,13 +12,17 @@ export async function createDish(restaurantId: string, dishData: Dish) {
     return response.data;
 }
 
-// Getting a dish by id
+/**
+ * Getting a dish by id
+ */
 export async function fetchDish(restaurantId: string, dishId: string): Promise<DishDto> {
     const res = await api.get(`/api/restaurants/${restaurantId}/menu/dishes/${dishId}`);
     return res.data;
 }
 
-//Change the state of a dish (publish, unpublish, or mark as out of stock).
+/**
+ * Change the state of a dish (publish, unpublish, or mark as out of stock).
+ */
 export async function updateDishState(
     restaurantId: string,
     dishId: string,
@@ -26,7 +31,9 @@ export async function updateDishState(
     await api.patch(`/api/restaurants/${restaurantId}/menu/dishes/${dishId}/${action}`);
 }
 
-// Edit dish details for a specific restaurant.
+/**
+ * Edit dish details for a specific restaurant.
+ */
 export async function editDish(
     restaurantId: string,
     dishId: string,

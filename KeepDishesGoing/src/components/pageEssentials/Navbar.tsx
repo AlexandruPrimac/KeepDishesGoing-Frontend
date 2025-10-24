@@ -1,8 +1,8 @@
 import {LogIn, LogOut, Utensils} from "lucide-react"
 import {HashLink} from "react-router-hash-link"
 import {Link} from "react-router";
-import {keycloak} from "../context/SecurityContextProvider.tsx";
-import SecurityContext from "../context/SecurityContext.ts";
+import {keycloak} from "../../context/SecurityContextProvider.tsx";
+import SecurityContext from "../../context/SecurityContext.ts";
 import {useContext} from "react";
 
 export default function Navbar() {

@@ -1,6 +1,6 @@
 import {useQuery} from "@tanstack/react-query";
-import {fetchRestaurantById} from "../services/restaurantService";
-import type {RestaurantDto} from "../model/restaurant";
+import {fetchRestaurantById} from "../../services/restaurantService.ts";
+import type {RestaurantDto} from "../../model/restaurant.ts";
 
 export function useRestaurantById(id: string) {
     return useQuery<RestaurantDto>({

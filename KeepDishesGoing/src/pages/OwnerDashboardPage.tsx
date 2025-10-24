@@ -1,17 +1,17 @@
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import {useMyRestaurant} from "../hooks/useMyRestaurant";
-import {useRestaurantMenu} from "../hooks/useRestaurantMenu";
-import {useUpdateOpeningHours} from "../hooks/useUpdateOpeningHours";
-import {useManuallyOpenRestaurant} from "../hooks/useManuallyOpenRestaurant";
-import {useManuallyCloseRestaurant} from "../hooks/useManuallyCloseRestaurant";
+import Navbar from "../components/pageEssentials/Navbar.tsx";
+import Footer from "../components/pageEssentials/Footer.tsx";
+import {useMyRestaurant} from "../hooks/restaurant/useMyRestaurant.ts";
+import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
+import {useUpdateOpeningHours} from "../hooks/restaurant/useUpdateOpeningHours.ts";
+import {useManuallyOpenRestaurant} from "../hooks/restaurant/useManuallyOpenRestaurant.ts";
+import {useManuallyCloseRestaurant} from "../hooks/restaurant/useManuallyCloseRestaurant.ts";
 import {useEffect, useState} from "react";
-import EmptyDashboard from "../components/EmptyDashboard";
-import CreateOrManageMenuButton from "../components/CreateOrManageMenuButton";
-import RestaurantOverview from "../components/RestaurantOverview";
-import ManualControls from "../components/ManualControls";
-import OpeningHoursForm from "../components/OpeningHoursForm";
-import {useCreateMenu} from "../hooks/useCreateMenu";
+import EmptyDashboard from "../components/restaurant/EmptyDashboard.tsx";
+import CreateOrManageMenuButton from "../components/restaurant/CreateOrManageMenuButton.tsx";
+import RestaurantOverview from "../components/restaurant/RestaurantOverview.tsx";
+import ManualControls from "../components/restaurant/ManualControls.tsx";
+import OpeningHoursForm from "../components/restaurant/OpeningHoursForm.tsx";
+import {useCreateMenu} from "../hooks/menu/useCreateMenu.ts";
 import {mapRestaurantDto} from "../model/restaurant.ts";
 
 export default function OwnerDashboard() {

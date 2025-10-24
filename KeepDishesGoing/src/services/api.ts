@@ -6,7 +6,9 @@ export const api = axios.create({
     headers: {"Content-Type": "application/json"},
 });
 
-// Automatically attach Keycloak token before every request
+/**
+ * Automatically attach Keycloak token before every request
+ */
 api.interceptors.request.use(async (config) => {
     try {
         await keycloak.updateToken(30); // Refresh if expiring within 30s

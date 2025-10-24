@@ -1,5 +1,5 @@
-import type {Dish} from "../model/dish.ts";
-import PublicDishCard from "./PublicDishCard.tsx";
+import type {Dish} from "../../model/dish.ts";
+import PublicDishCard from "../dish/PublicDishCard.tsx";
 
 export default function RestaurantMenuSection({dishes}: { dishes: Dish[] }) {
     if (!dishes || dishes.length === 0) {

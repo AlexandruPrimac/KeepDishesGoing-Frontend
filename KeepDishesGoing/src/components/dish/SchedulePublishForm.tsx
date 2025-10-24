@@ -1,6 +1,6 @@
 import {Calendar} from "lucide-react";
 import {useState} from "react";
-import {useSchedulePublish} from "../hooks/useScheduleDishState";
+import {useSchedulePublish} from "../../hooks/dish/useScheduleDishState.ts";
 
 interface SchedulePublishFormProps {
     restaurantId: string;

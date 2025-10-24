@@ -1,13 +1,13 @@
 import {Link, useParams} from "react-router";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Navbar from "../components/pageEssentials/Navbar.tsx";
+import Footer from "../components/pageEssentials/Footer.tsx";
 import {ArrowLeft} from "lucide-react";
-import LoadingScreen from "../components/LoadingScreen";
-import ErrorScreen from "../components/ErrorScreen";
-import RestaurantHeader from "../components/RestaurantHeader";
-import RestaurantMenuSection from "../components/RestaurantMenuSection";
-import {useRestaurantById} from "../hooks/useRestaurantById";
-import {useRestaurantMenu} from "../hooks/useRestaurantMenu";
+import LoadingScreen from "../components/screens/LoadingScreen.tsx";
+import ErrorScreen from "../components/screens/ErrorScreen.tsx";
+import RestaurantHeader from "../components/restaurant/RestaurantHeader.tsx";
+import RestaurantMenuSection from "../components/restaurant/RestaurantMenuSection.tsx";
+import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
+import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
 import type {Dish} from "../model/dish.ts";
 
 

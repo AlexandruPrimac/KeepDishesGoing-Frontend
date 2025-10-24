@@ -1,4 +1,4 @@
-import type {Dish} from "../model/dish.ts";
+import type {Dish} from "../../model/dish.ts";
 
 export default function PublicDishCard({dish}: { dish: Dish }) {
     const isAvailable = dish.state === "PUBLISHED";

@@ -5,7 +5,7 @@ import {BrowserRouter, Route, Routes} from "react-router";
 import RestaurantPage from "./pages/RestaurantPage.tsx";
 import CreateRestaurantPage from "./pages/CreateRestaurantPage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
-import {RouteGuard} from "./components/RouteGuard.tsx";
+import {RouteGuard} from "./components/routeGuard/RouteGuard.tsx";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import OwnerDashboardPage from "./pages/OwnerDashboardPage.tsx";
 import ManageMenuPage from "./pages/ManageMenuPage.tsx";

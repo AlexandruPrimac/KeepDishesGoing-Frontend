@@ -1,12 +1,12 @@
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Navbar from "../components/pageEssentials/Navbar.tsx";
+import Footer from "../components/pageEssentials/Footer.tsx";
 import {ArrowLeft, ClipboardList} from "lucide-react";
 import {Link, useParams} from "react-router";
-import {useRestaurantMenu} from "../hooks/useRestaurantMenu";
+import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
 import {useState} from "react";
-import AddDishForm from "../components/AddDishForm";
-import SchedulePublishForm from "../components/SchedulePublishForm";
-import OwnerDishCard from "../components/OwnerDishCard.tsx";
+import AddDishForm from "../components/dish/AddDishForm.tsx";
+import SchedulePublishForm from "../components/dish/SchedulePublishForm.tsx";
+import OwnerDishCard from "../components/dish/OwnerDishCard.tsx";
 
 export default function OwnerMenuPage() {
     const {id: restaurantId} = useParams<{ id: string }>();

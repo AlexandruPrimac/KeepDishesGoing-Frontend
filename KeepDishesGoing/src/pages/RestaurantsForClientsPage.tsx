@@ -1,10 +1,10 @@
-import RestaurantList from "../components/RestaurantList";
-import {useAllRestaurants} from "../hooks/useAllRestaurants";
+import RestaurantList from "../components/restaurant/RestaurantList.tsx";
+import {useAllRestaurants} from "../hooks/restaurant/useAllRestaurants.ts";
 import {useMemo, useState} from "react";
-import Navbar from "../components/Navbar.tsx";
-import RestaurantHero from "../components/RestaurantsForClients.tsx";
-import RestaurantFilters from "../components/RestaurantsFilters.tsx";
-import Footer from "../components/Footer.tsx";
+import Navbar from "../components/pageEssentials/Navbar.tsx";
+import RestaurantHero from "../components/restaurant/RestaurantsForClients.tsx";
+import RestaurantFilters from "../components/restaurant/RestaurantsFilters.tsx";
+import Footer from "../components/pageEssentials/Footer.tsx";
 
 export default function RestaurantsForClientsPage() {
     const {data: restaurants, isLoading, isError} = useAllRestaurants();

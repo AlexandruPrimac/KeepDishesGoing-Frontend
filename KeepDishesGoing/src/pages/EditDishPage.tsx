@@ -1,5 +1,5 @@
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Navbar from "../components/pageEssentials/Navbar.tsx";
+import Footer from "../components/pageEssentials/Footer.tsx";
 import {
     AlertTriangle,
     ArrowLeft,
@@ -14,9 +14,9 @@ import {
 } from "lucide-react";
 import {Link, useNavigate, useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
-import {useDish} from "../hooks/useDish";
-import {useEditDish} from "../hooks/useEditDish";
-import {useDishState} from "../hooks/useDishState.ts";
+import {useDish} from "../hooks/dish/useDish.ts";
+import {useEditDish} from "../hooks/dish/useEditDish.ts";
+import {useDishState} from "../hooks/dish/useDishState.ts";
 
 export default function EditDishPage() {
     const {id: restaurantId, dishId} = useParams<{ id: string; dishId: string }>();

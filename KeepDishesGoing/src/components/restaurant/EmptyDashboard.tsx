@@ -1,7 +1,7 @@
 import {ChefHat, Plus} from "lucide-react";
 import {Link} from "react-router";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import Navbar from "../pageEssentials/Navbar.tsx";
+import Footer from "../pageEssentials/Footer.tsx";
 
 export default function EmptyDashboard() {
     return (

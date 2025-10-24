@@ -1,5 +1,5 @@
 import {useMutation} from "@tanstack/react-query";
-import {updateRestaurantOpeningHours} from "../services/restaurantService";
+import {updateRestaurantOpeningHours} from "../../services/restaurantService.ts";
 
 export function useUpdateOpeningHours() {
     return useMutation({

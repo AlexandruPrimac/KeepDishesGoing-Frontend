@@ -1,7 +1,7 @@
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 
-import {editDish} from "../services/dishService";
-import type {DishEditDto} from "../model/dish.ts";
+import {editDish} from "../../services/dishService.ts";
+import type {DishEditDto} from "../../model/dish.ts";
 
 export function useEditDish() {
     const queryClient = useQueryClient();

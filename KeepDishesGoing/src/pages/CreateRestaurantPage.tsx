@@ -1,9 +1,9 @@
 import {useForm} from "react-hook-form";
-import Navbar from "../components/Navbar.tsx";
+import Navbar from "../components/pageEssentials/Navbar.tsx";
 import {Calendar, ChefHat, Clock, ImageIcon, Mail, MapPin, Utensils} from "lucide-react";
-import Footer from "../components/Footer.tsx";
+import Footer from "../components/pageEssentials/Footer.tsx";
 import {useState} from "react";
-import {useCreateRestaurant} from "../hooks/useCreateRestaurant.ts";
+import {useCreateRestaurant} from "../hooks/restaurant/useCreateRestaurant.ts";
 
 type RestaurantFormData = {
     name: string;
