@@ -7,14 +7,14 @@ import ErrorScreen from "../components/screens/ErrorScreen.tsx";
 import RestaurantHeader from "../components/restaurant/RestaurantHeader.tsx";
 import RestaurantMenuSection from "../components/restaurant/RestaurantMenuSection.tsx";
 import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
-import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
 import {type Dish, mapDishDto} from "../model/dish.ts";
+import {useRestaurantMenuClient} from "../hooks/menu/useRestaurantMenuClient.ts";
 
 
 export default function RestaurantPage() {
     const {id} = useParams<{ id: string }>();
     const {data: restaurant, isLoading, isError} = useRestaurantById(id!);
-    const {data: menu, isLoading: isMenuLoading} = useRestaurantMenu(id!);
+    const {data: menu, isLoading: isMenuLoading} = useRestaurantMenuClient(id!);
 
     if (isLoading || isMenuLoading)
         return <LoadingScreen message="Loading restaurant details..."/>;

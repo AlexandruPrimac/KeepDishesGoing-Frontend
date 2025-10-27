@@ -71,7 +71,11 @@ export default function RestaurantMenuSection({ restaurantId }: { restaurantId: 
                 ) : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                         {dishesToShow.map((dish: Dish) => (
-                            <PublicDishCard key={dish.id} dish={dish} />
+                            <PublicDishCard
+                                key={dish.id}
+                                dish={dish}
+                                restaurantId={restaurantId} // ✅ pass it down
+                            />
                         ))}
                     </div>
                 )}

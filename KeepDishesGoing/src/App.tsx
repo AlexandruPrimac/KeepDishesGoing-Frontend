@@ -10,6 +10,8 @@ import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import OwnerDashboardPage from "./pages/OwnerDashboardPage.tsx";
 import ManageMenuPage from "./pages/ManageMenuPage.tsx";
 import EditDishPage from "./pages/EditDishPage.tsx";
+import {Toaster} from "sonner";
+import BasketPage from "./pages/BasketPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -28,7 +30,9 @@ function App() {
                         <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>}/>
                         <Route path="/owner/restaurants/:id/dishes/:dishId/edit"
                                element={<RouteGuard><EditDishPage/></RouteGuard>}/>
+                        <Route path="/basket" element={<BasketPage />} />
                     </Routes>
+                    <Toaster position="top-right" richColors closeButton />
                 </BrowserRouter>
             </SecurityContextProvider>
         </QueryClientProvider>

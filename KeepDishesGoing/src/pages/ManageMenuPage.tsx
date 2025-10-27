@@ -2,7 +2,7 @@ import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import {ArrowLeft, ClipboardList} from "lucide-react";
 import {Link, useParams} from "react-router";
-import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
+import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
 import {useState} from "react";
 import AddDishForm from "../components/dish/AddDishForm.tsx";
 import SchedulePublishForm from "../components/dish/SchedulePublishForm.tsx";
@@ -10,7 +10,7 @@ import OwnerDishCard from "../components/dish/OwnerDishCard.tsx";
 
 export default function OwnerMenuPage() {
     const {id: restaurantId} = useParams<{ id: string }>();
-    const {data: menu, isLoading, isError, refetch} = useRestaurantMenu(restaurantId!);
+    const {data: menu, isLoading, isError, refetch} = useRestaurantMenuOwner(restaurantId!);
     const [selectedDishes, setSelectedDishes] = useState<number[]>([]);
 
     function toggleDishSelection(id: number) {

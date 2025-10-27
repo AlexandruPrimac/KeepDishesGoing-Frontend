@@ -1,7 +1,7 @@
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import {useMyRestaurant} from "../hooks/restaurant/useMyRestaurant.ts";
-import {useRestaurantMenu} from "../hooks/menu/useRestaurantMenu.ts";
+import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
 import {useUpdateOpeningHours} from "../hooks/restaurant/useUpdateOpeningHours.ts";
 import {useManuallyOpenRestaurant} from "../hooks/restaurant/useManuallyOpenRestaurant.ts";
 import {useManuallyCloseRestaurant} from "../hooks/restaurant/useManuallyCloseRestaurant.ts";
@@ -33,7 +33,7 @@ export default function OwnerDashboard() {
 
     // MENU HANDLING
     const {data: menu, isLoading: menuLoading, isError: menuError, refetch} =
-        useRestaurantMenu(restaurant?.id.id || "");
+        useRestaurantMenuOwner(restaurant?.id.id || "");
 
     async function handleCreateMenu() {
         if (!restaurant) return;

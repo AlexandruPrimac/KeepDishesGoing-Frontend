@@ -1,12 +1,16 @@
-import {LogIn, LogOut, Utensils} from "lucide-react"
+import {LogIn, LogOut, ShoppingCart, Utensils} from "lucide-react"
 import {HashLink} from "react-router-hash-link"
 import {Link} from "react-router";
 import {keycloak} from "../../context/SecurityContextProvider.tsx";
 import SecurityContext from "../../context/SecurityContext.ts";
 import {useContext} from "react";
+import {useBasket} from "../../hooks/basket/useBasket.ts";
 
 export default function Navbar() {
     const {isAuthenticated, login} = useContext(SecurityContext);
+
+    const { items } = useBasket(); // useBasket gives us all basket items
+    const itemCount = items?.length ?? 0; // derive item count here
 
     function handleLogout() {
         keycloak.logout({redirectUri: window.location.origin});
@@ -71,6 +75,21 @@ export default function Navbar() {
                             Log Out
                         </button>
                     )}
+
+                    {/* 🧺 Basket Icon */}
+                    <Link
+                        to="/basket"
+                        className="relative flex items-center text-gray-700 hover:text-primary transition-colors"
+                    >
+                        <ShoppingCart className="h-6 w-6"/>
+                        {itemCount > 0 && (
+                            <span
+                                className="absolute -top-2 -right-2 bg-primary text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center"
+                            >
+                        {itemCount}
+                        </span>
+                        )}
+                    </Link>
 
                 </nav>
             </div>

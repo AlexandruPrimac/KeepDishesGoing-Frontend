@@ -12,9 +12,17 @@ export async function createMenu(restaurantId: string) {
 }
 
 /**
- * Fetch the menu for a given restaurant
+ * Fetch the menu for a given restaurant - owner
  */
 export async function fetchRestaurantMenu(restaurantId: string): Promise<MenuDto> {
     const res = await api.get(`/api/restaurants/${restaurantId}/menu`);
+    return res.data;
+}
+
+/**
+ * Fetch the menu for a given restaurant - client
+ */
+export async function fetchRestaurantMenuClient(restaurantId: string): Promise<MenuDto> {
+    const res = await api.get(`/api/orders/restaurants/${restaurantId}/menu`);
     return res.data;
 }
