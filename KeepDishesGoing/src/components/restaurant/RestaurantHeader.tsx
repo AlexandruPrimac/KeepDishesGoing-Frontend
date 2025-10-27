@@ -1,5 +1,6 @@
 import {Clock, DollarSign, Mail, MapPin, Utensils} from "lucide-react";
-import type {Restaurant} from "../models/Restaurant";
+import type {Restaurant} from "../../model/restaurant.ts";
+
 
 export default function RestaurantHeader({restaurant}: { restaurant: Restaurant }) {
     const isOpen =
@@ -63,9 +64,9 @@ export default function RestaurantHeader({restaurant}: { restaurant: Restaurant 
                                 <div className="flex items-center gap-2 text-sm">
                                     <MapPin className="h-4 w-4"/>
                                     <span>
-                    {restaurant.address.street} {restaurant.address.number},{" "}
-                                        {restaurant.address.postalCode} {restaurant.address.city}
-                  </span>
+                                        {restaurant.street} {restaurant.number},{" "}
+                                        {restaurant.postalCode} {restaurant.city}
+                                    </span>
                                 </div>
                             </div>
 
@@ -73,11 +74,11 @@ export default function RestaurantHeader({restaurant}: { restaurant: Restaurant 
                             <div className="flex flex-wrap gap-4 text-sm">
                                 <div className="flex items-center gap-2">
                                     <Clock className="h-4 w-4 text-muted-foreground"/>
-                                    <span>Avg prep: {restaurant.preparationTimeMinutes} min</span>
+                                    <span>Avg prep: {restaurant.preparationTime} min</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <MapPin className="h-4 w-4 text-muted-foreground"/>
-                                    <span>{restaurant.address.city}</span>
+                                    <span>{restaurant.city}</span>
                                 </div>
                             </div>
                         </div>

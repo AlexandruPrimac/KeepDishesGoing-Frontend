@@ -1,22 +1,25 @@
-import {Clock, MapPin, Utensils} from "lucide-react";
-import {Link} from "react-router";
+import { Clock, MapPin, Utensils } from "lucide-react";
+import { Link } from "react-router-dom";
+import type { Restaurant } from "../../model/restaurant";
 
 interface RestaurantCardProps {
-    restaurant: any;
+    restaurant: Restaurant;
 }
 
-export default function RestaurantCard({restaurant}: RestaurantCardProps) {
+export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
+    if (!restaurant) return null;
+
     const isOpen =
-        restaurant.status === "OPEN_BY_SCHEDULE" || restaurant.status === "MANUALLY_OPEN";
+        restaurant.status === "OPEN_BY_SCHEDULE" || restaurant.status === "OPEN_MANUALLY";
 
     return (
         <Link
-            to={`/restaurant/${restaurant.id.id}`}
+            to={`/restaurants/${restaurant.restaurantId}`}
             className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
         >
             <div className="h-48 bg-muted relative">
                 <img
-                    src={restaurant.pictureUrl}
+                    src={restaurant.pictureUrl || "/placeholder.svg"}
                     alt={restaurant.name}
                     className="w-full h-full object-cover"
                 />
@@ -38,21 +41,20 @@ export default function RestaurantCard({restaurant}: RestaurantCardProps) {
                 </div>
 
                 <p className="text-sm text-muted-foreground flex items-center gap-1">
-                    <Utensils className="h-4 w-4"/>
+                    <Utensils className="h-4 w-4" />
                     <span>{restaurant.cuisineType}</span>
                 </p>
 
                 <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
-                        <MapPin className="h-4 w-4"/>
+                        <MapPin className="h-4 w-4" />
                         <span>
-              {restaurant.address.city}, {restaurant.address.street}{" "}
-                            {restaurant.address.number}
+              {restaurant.city}, {restaurant.street} {restaurant.number}
             </span>
                     </div>
                     <div className="flex items-center gap-1">
-                        <Clock className="h-4 w-4"/>
-                        <span>{restaurant.preparationTime?.minutes} min</span>
+                        <Clock className="h-4 w-4" />
+                        <span>{restaurant.preparationTime} min</span>
                     </div>
                 </div>
             </div>

@@ -1,20 +1,20 @@
 export interface Restaurant {
-    id: { id: string };
+    restaurantId: string;
+    ownerId: string;
     name: string;
+    contactEmail: string;
+    pictureUrl?: string;
     cuisineType: string;
     priceCategory: string;
-    pictureUrl?: string;
-    address: {
-        street: string;
-        number: string;
-        postalCode: string;
-        city: string;
-    };
-    openingHours: {
-        schedule: Record<string, string>;
-    };
-    preparationTime: { minutes: number };
-    status: "OPEN_BY_SCHEDULE" | "MANUALLY_OPEN" | "CLOSED";
+    preparationTime: number;
+    openingHours?: string;
+    status: string;
+
+    // ✅ Flat address fields
+    street: string;
+    number: string;
+    postalCode: string;
+    city: string;
 }
 
 // Your backend DTO (for example)
