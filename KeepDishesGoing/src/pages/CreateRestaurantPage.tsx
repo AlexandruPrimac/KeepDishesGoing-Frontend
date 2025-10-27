@@ -5,8 +5,9 @@ import Footer from "../components/common/Footer.tsx";
 import {useState} from "react";
 import {useCreateRestaurant} from "../hooks/restaurant/useCreateRestaurant.ts";
 import type {RestaurantCreateDto} from "../model/restaurant.ts";
+import {useNavigate} from "react-router-dom";
 
-type RestaurantFormData = {
+export type RestaurantFormData = {
     name: string;
     street: string;
     number: string;
@@ -30,6 +31,7 @@ export default function CreateRestaurantPage() {
     const {register, handleSubmit, formState: {errors}, reset} = useForm<RestaurantFormData>();
     const [loading, setLoading] = useState(false);
     const createRestaurant = useCreateRestaurant();
+    const navigate = useNavigate();
 
     const onSubmit = async (data: RestaurantFormData) => {
         const payload: RestaurantCreateDto = {
@@ -44,7 +46,7 @@ export default function CreateRestaurantPage() {
             pictureUrl: data.pictureUrl,
             cuisineType: data.cuisineType.toUpperCase(),
             priceCategory: data.priceCategory.toUpperCase(),
-            preparationTimeMinutes: data.preparationMinutes,
+            preparationTime: { minutes: data.preparationMinutes },
             openingHours: {
                 schedule: {
                     MONDAY: data.monday || "CLOSED",
@@ -63,6 +65,7 @@ export default function CreateRestaurantPage() {
             onSuccess: () => {
                 alert("✅ Restaurant created successfully!");
                 reset();
+                navigate("/owner/dashboard");
             },
             onError: (error: any) => {
                 alert("❌ Failed: " + (error.response?.data?.message || error.message));

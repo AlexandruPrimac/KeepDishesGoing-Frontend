@@ -39,7 +39,8 @@ export default function RestaurantPage() {
             </div>
 
             <RestaurantHeader restaurant={restaurant}/>
-            <RestaurantMenuSection dishes={dishes}/>
+            <RestaurantMenuSection restaurantId={id!} initialDishes={dishes} />
+
 
             <Footer/>
         </div>

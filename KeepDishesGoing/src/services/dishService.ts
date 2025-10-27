@@ -42,3 +42,20 @@ export async function editDish(
     const res = await api.patch(`/api/restaurants/${restaurantId}/menu/dishes/${dishId}/edit`, payload);
     return res.data;
 }
+
+
+/**
+ * Filter Dishes
+ */
+export async function fetchFilteredDishes(
+    restaurantId: string,
+    type?: string,
+    tags?: string[]
+): Promise<Dish[]> {
+    const params: Record<string, string | string[]> = {};
+    if (type) params.type = type;
+    if (tags && tags.length > 0) params.tags = tags;
+
+    const response = await api.get(`/api/restaurants/restaurant/${restaurantId}/dishes/filter`, { params });
+    return response.data;
+}

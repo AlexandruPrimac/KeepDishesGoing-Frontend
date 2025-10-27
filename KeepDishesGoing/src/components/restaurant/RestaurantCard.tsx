@@ -2,7 +2,7 @@ import {Clock, MapPin, Utensils} from "lucide-react";
 import {Link} from "react-router";
 
 interface RestaurantCardProps {
-    restaurant: any; // You can replace this with your Restaurant model
+    restaurant: any;
 }
 
 export default function RestaurantCard({restaurant}: RestaurantCardProps) {
@@ -52,7 +52,7 @@ export default function RestaurantCard({restaurant}: RestaurantCardProps) {
                     </div>
                     <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4"/>
-                        <span>{restaurant.preparationTimeMinutes} min</span>
+                        <span>{restaurant.preparationTime?.minutes} min</span>
                     </div>
                 </div>
             </div>
