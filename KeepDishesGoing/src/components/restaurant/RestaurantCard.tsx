@@ -14,7 +14,7 @@ export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
 
     return (
         <Link
-            to={`/restaurants/${restaurant.restaurantId}`}
+            to={`/restaurant/${restaurant.restaurantId}`}
             className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
         >
             <div className="h-48 bg-muted relative">
