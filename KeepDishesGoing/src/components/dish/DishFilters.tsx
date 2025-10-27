@@ -25,10 +25,14 @@ export default function DishFilters({
     }
 
     return (
-        <section className="border-b border-gray-200 bg-white sticky top-0 z-10 shadow-sm">
-            <div className="container mx-auto px-4 py-5 space-y-6">
-                {/* 🍽 Dish Type Buttons */}
-                <div className="flex flex-wrap gap-3 justify-center">
+        <div className="space-y-6">
+            {/* Dish Type Section */}
+            <div>
+                <div className="flex items-center gap-2 text-gray-600 mb-3">
+                    <Utensils className="h-4 w-4" />
+                    <span className="text-sm font-medium uppercase tracking-wide">Dish Type</span>
+                </div>
+                <div className="flex flex-wrap gap-3">
                     {dishTypes.map((type) => (
                         <button
                             key={type}
@@ -37,40 +41,44 @@ export default function DishFilters({
                                     selectedType === type || type === "ALL TYPES" ? "ALL TYPES" : type
                                 )
                             }
-                            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 shadow-sm flex items-center gap-2
-                ${
+                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 shadow-sm
+                                ${
                                 selectedType === type
-                                    ? "bg-primary text-primary-foreground shadow-md scale-105"
-                                    : "bg-gray-100 text-gray-700 hover:bg-primary/10 hover:text-primary"
+                                    ? "bg-black text-white shadow-md scale-105"
+                                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                             }`}
                         >
-                            <Utensils className="h-4 w-4" />
                             {type === "ALL TYPES"
                                 ? "All Dishes"
                                 : type.charAt(0) + type.slice(1).toLowerCase()}
                         </button>
                     ))}
                 </div>
+            </div>
 
-                {/* 🏷️ Food Tag Buttons */}
-                <div className="flex flex-wrap gap-3 justify-center">
+            {/* Food Tags Section */}
+            <div>
+                <div className="flex items-center gap-2 text-gray-600 mb-3">
+                    <Tags className="h-4 w-4" />
+                    <span className="text-sm font-medium uppercase tracking-wide">Dietary Tags</span>
+                </div>
+                <div className="flex flex-wrap gap-3">
                     {foodTags.map((tag) => (
                         <button
                             key={tag}
                             onClick={() => toggleTag(tag)}
-                            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 shadow-sm flex items-center gap-2
-                ${
+                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 shadow-sm
+                                ${
                                 selectedTags.includes(tag)
-                                    ? "bg-primary text-primary-foreground shadow-md scale-105"
-                                    : "bg-gray-100 text-gray-700 hover:bg-primary/10 hover:text-primary"
+                                    ? "bg-black text-white shadow-md scale-105"
+                                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                             }`}
                         >
-                            <Tags className="h-4 w-4" />
                             {tag.replace("_", " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
                         </button>
                     ))}
                 </div>
             </div>
-        </section>
+        </div>
     );
 }

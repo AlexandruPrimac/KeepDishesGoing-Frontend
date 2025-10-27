@@ -12,7 +12,7 @@ export interface Dish {
 export type DishType = "STARTER" | "MAIN" | "DESSERT";
 
 export type DishDto = {
-    id: { id: number };
+    id: string;
     name: string;
     type: string;
     tags: string;
@@ -37,7 +37,7 @@ export function mapDishDto(dto: DishDto): Dish {
         : "MAIN"; // fallback if backend sends something unexpected
 
     return {
-        id: dto.id.id.toString(),
+        id: dto.id.toString(),
         name: dto.name,
         description: dto.description,
         price: dto.price,
