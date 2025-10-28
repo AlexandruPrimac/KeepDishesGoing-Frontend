@@ -2,8 +2,7 @@ import { useState } from "react";
 import PublicDishCard from "../dish/PublicDishCard";
 import DishFilters from "../dish/DishFilters";
 import DishSorting from "../dish/DishSorting";
-import { useFilteredDishes } from "../../hooks/dish/useFilteredDishes";
-import { useSortedDishes } from "../../hooks/dish/useSortedDishes";
+import { useDishes } from "../../hooks/dish/useDishes";
 import type { Dish } from "../../model/dish";
 
 export default function RestaurantMenuSection({ restaurantId }: { restaurantId: string }) {
@@ -14,24 +13,14 @@ export default function RestaurantMenuSection({ restaurantId }: { restaurantId: 
 
     const effectiveType = selectedType === "ALL TYPES" ? undefined : selectedType;
 
-    const { data: filteredDishes = [], isLoading: isFilterLoading } = useFilteredDishes(
+    // ✅ Single query that handles both filtering AND sorting
+    const { data: dishes = [], isLoading } = useDishes(
         restaurantId,
         effectiveType,
-        selectedTags
-    );
-
-    const { data: sortedDishes = [], isLoading: isSortLoading } = useSortedDishes(
-        restaurantId,
+        selectedTags.length > 0 ? selectedTags : undefined,
         sortBy,
         sortDirection
     );
-
-    const dishesToShow =
-        selectedType !== "ALL TYPES" || selectedTags.length > 0
-            ? filteredDishes
-            : sortedDishes;
-
-    const isLoading = isFilterLoading || isSortLoading;
 
     return (
         <section className="py-12">
@@ -66,15 +55,15 @@ export default function RestaurantMenuSection({ restaurantId }: { restaurantId: 
                 {/* Dishes grid */}
                 {isLoading ? (
                     <p className="text-center text-muted-foreground mt-6">Loading dishes...</p>
-                ) : dishesToShow.length === 0 ? (
+                ) : dishes.length === 0 ? (
                     <p className="text-center text-muted-foreground mt-6">No dishes found.</p>
                 ) : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-                        {dishesToShow.map((dish: Dish) => (
+                        {dishes.map((dish: Dish) => (
                             <PublicDishCard
                                 key={dish.id}
                                 dish={dish}
-                                restaurantId={restaurantId} // ✅ pass it down
+                                restaurantId={restaurantId}
                             />
                         ))}
                     </div>

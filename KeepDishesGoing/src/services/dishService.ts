@@ -1,5 +1,5 @@
 import {api} from "./api";
-import {type Dish, type DishDto, type DishEditDto, mapDishDto} from "../model/dish";
+import {type Dish, type DishDto, type DishEditDto} from "../model/dish";
 
 /**
  * Create a dish
@@ -45,30 +45,26 @@ export async function editDish(
 
 
 /**
- * Filter Dishes
+ * Fetch dishes with filtering and sorting combined
  */
-export async function fetchFilteredDishes(
+export async function fetchDishes(
     restaurantId: string,
     type?: string,
-    tags?: string[]
+    tags?: string[],
+    sortBy = "price",
+    direction = "asc"
 ): Promise<Dish[]> {
-    const params: Record<string, string | string[]> = {};
+    const params: Record<string, string | string[]> = {
+        sortBy,
+        direction
+    };
+
     if (type) params.type = type;
     if (tags && tags.length > 0) params.tags = tags;
 
-    const response = await api.get(`/api/restaurants/restaurant/${restaurantId}/dishes/filter`, { params });
+    const response = await api.get(
+        `/api/orders/restaurants/restaurant/${restaurantId}/dishes`,
+        {params}
+    );
     return response.data;
-}
-
-/**
- * Sort Dishes by price (asc. or desc.)
- */
-export async function fetchSortedDishes(
-    restaurantId: string,
-    sortBy = "price",
-    direction = "asc"
-) {
-    const params = { sortBy, direction };
-    const { data } = await api.get<DishDto[]>(`/api/restaurants/restaurant/${restaurantId}/dishes/sort`, { params });
-    return data.map(mapDishDto); // ✅ converts to Dish[]
 }
