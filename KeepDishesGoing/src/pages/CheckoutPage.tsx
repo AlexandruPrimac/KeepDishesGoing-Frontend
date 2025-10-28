@@ -7,12 +7,19 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ArrowLeft, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function CheckoutPage() {
     const { basket } = useBasket();
     const { data: validation, refetch, isFetching } = useBasketValidation(true);
     const checkoutMutation = useMutation({ mutationFn: checkoutBasket });
+
+    const [form, setForm] = useState({
+        customerName: "",
+        address: "",
+        phoneNumber: "",
+        email: "",
+    });
 
     // 🔁 Auto-toast when basket becomes invalid (reactive feedback)
     useEffect(() => {
@@ -28,11 +35,12 @@ export default function CheckoutPage() {
             return;
         }
 
+        // ✅ Send checkout payload with customer info
         try {
-            await checkoutMutation.mutateAsync();
-            toast.success("Checkout successful!");
+            await checkoutMutation.mutateAsync(form);
+            toast.success("✅ Checkout successful!");
         } catch (err) {
-            toast.error("Checkout failed. Please try again.");
+            toast.error("❌ Checkout failed. Please try again.");
         }
     }
 
@@ -74,9 +82,7 @@ export default function CheckoutPage() {
                         <ArrowLeft className="h-4 w-4" />
                         Back to Basket
                     </Link>
-                    <h1 className="text-3xl font-serif font-bold text-center">
-                        Checkout
-                    </h1>
+                    <h1 className="text-3xl font-serif font-bold text-center">Checkout</h1>
                 </div>
 
                 {/* 🧾 Basket summary */}
@@ -110,11 +116,68 @@ export default function CheckoutPage() {
                     </div>
                 </div>
 
+                {/* 👤 Customer Info Form */}
+                <div className="bg-white shadow-sm rounded-lg p-6 mb-6 border border-gray-200">
+                    <h2 className="text-lg font-semibold mb-4">Your Information</h2>
+
+                    <div className="grid gap-4">
+                        <input
+                            type="text"
+                            placeholder="Full Name"
+                            value={form.customerName}
+                            onChange={(e) =>
+                                setForm({ ...form, customerName: e.target.value })
+                            }
+                            className="p-2 border border-gray-300 rounded-md w-full"
+                            required
+                        />
+
+                        <input
+                            type="text"
+                            placeholder="Delivery Address"
+                            value={form.address}
+                            onChange={(e) =>
+                                setForm({ ...form, address: e.target.value })
+                            }
+                            className="p-2 border border-gray-300 rounded-md w-full"
+                            required
+                        />
+
+                        <input
+                            type="tel"
+                            placeholder="Phone Number"
+                            value={form.phoneNumber}
+                            onChange={(e) =>
+                                setForm({ ...form, phoneNumber: e.target.value })
+                            }
+                            className="p-2 border border-gray-300 rounded-md w-full"
+                            required
+                        />
+
+                        <input
+                            type="email"
+                            placeholder="Email Address"
+                            value={form.email}
+                            onChange={(e) =>
+                                setForm({ ...form, email: e.target.value })
+                            }
+                            className="p-2 border border-gray-300 rounded-md w-full"
+                            required
+                        />
+                    </div>
+                </div>
+
                 {/* 🧭 Checkout Button */}
                 <button
                     onClick={handleCheckout}
                     disabled={
-                        isFetching || checkoutMutation.isPending || !validation?.valid
+                        isFetching ||
+                        checkoutMutation.isPending ||
+                        !validation?.valid ||
+                        !form.customerName ||
+                        !form.address ||
+                        !form.phoneNumber ||
+                        !form.email
                     }
                     className={`w-full py-3 rounded-lg font-semibold transition-all shadow-sm ${
                         validation?.valid
