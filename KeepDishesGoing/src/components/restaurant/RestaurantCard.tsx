@@ -10,7 +10,7 @@ export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
     if (!restaurant) return null;
 
     const isOpen =
-        restaurant.status === "OPEN_BY_SCHEDULE" || restaurant.status === "OPEN_MANUALLY";
+        restaurant.status === "OPEN_BY_SCHEDULE" || restaurant.status === "MANUALLY_OPEN";
 
     return (
         <Link

@@ -1,7 +1,7 @@
 import {api} from "./api";
 
 export type DishAction = {
-    dishId: number;
+    dishId: string;
     type: "PUBLISH" | "UNPUBLISH";
 };
 

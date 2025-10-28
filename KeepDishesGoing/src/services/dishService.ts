@@ -1,5 +1,5 @@
 import {api} from "./api";
-import {type Dish, type DishDto, type DishEditDto} from "../model/dish";
+import {type Dish, type DishDto, type DishEditDto, mapDishDto} from "../model/dish";
 
 /**
  * Create a dish
@@ -56,7 +56,7 @@ export async function fetchDishes(
 ): Promise<Dish[]> {
     const params: Record<string, string | string[]> = {
         sortBy,
-        direction
+        direction,
     };
 
     if (type) params.type = type;
@@ -64,7 +64,9 @@ export async function fetchDishes(
 
     const response = await api.get(
         `/api/orders/restaurants/restaurant/${restaurantId}/dishes`,
-        {params}
+        { params }
     );
-    return response.data;
+
+    // ✅ Flatten dishId → id and normalize structure
+    return (response.data || []).map(mapDishDto);
 }

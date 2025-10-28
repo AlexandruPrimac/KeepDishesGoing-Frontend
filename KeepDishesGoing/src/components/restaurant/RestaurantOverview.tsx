@@ -42,8 +42,8 @@ export default function RestaurantOverview({restaurant}: { restaurant: Restauran
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="h-4 w-4"/>
                     <span>
-                        {restaurant.address.street} {restaurant.address.number},{" "}
-                        {restaurant.address.postalCode} {restaurant.address.city}
+                        {restaurant.street} {restaurant.number},{" "}
+                        {restaurant.postalCode} {restaurant.city}
                     </span>
                 </div>
             </div>

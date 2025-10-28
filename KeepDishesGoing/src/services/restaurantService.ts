@@ -56,20 +56,6 @@ export async function fetchRestaurantById(id: string): Promise<RestaurantDto> {
 }
 
 /**
- * Update the opening hours (schedule) of a restaurant.
- */
-export async function updateRestaurantOpeningHours(
-    restaurantId: string,
-    schedule: Record<string, string>
-) {
-    const res = await api.put(`/api/restaurants/${restaurantId}/opening-hours`, {schedule});
-    return res.data;
-}
-
-/**
- * Fetch filtered restaurants (calls backend `/filter`)
- */
-/**
  * Fetch filtered restaurants (calls backend `/filter`)
  */
 export async function fetchFilteredRestaurants(

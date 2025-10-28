@@ -9,18 +9,22 @@ import RestaurantMenuSection from "../components/restaurant/RestaurantMenuSectio
 import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
 import {type Dish, mapDishDto} from "../model/dish.ts";
 import {useRestaurantMenuClient} from "../hooks/menu/useRestaurantMenuClient.ts";
+import {mapRestaurantDto} from "../model/restaurant.ts";
 
 
 export default function RestaurantPage() {
     const {id} = useParams<{ id: string }>();
-    const {data: restaurant, isLoading, isError} = useRestaurantById(id!);
+    const {data: restaurantDto, isLoading, isError} = useRestaurantById(id!);
     const {data: menu, isLoading: isMenuLoading} = useRestaurantMenuClient(id!);
 
     if (isLoading || isMenuLoading)
         return <LoadingScreen message="Loading restaurant details..."/>;
 
-    if (isError || !restaurant)
+    if (isError || !restaurantDto)
         return <ErrorScreen message="Failed to load restaurant data."/>;
+
+
+    const restaurant = mapRestaurantDto(restaurantDto);
 
     const dishes: Dish[] = Object.values(menu?.dishes || {}).map(mapDishDto);
 

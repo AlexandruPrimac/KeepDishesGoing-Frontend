@@ -4,7 +4,7 @@ import {useSchedulePublish} from "../../hooks/dish/useScheduleDishState.ts";
 
 interface SchedulePublishFormProps {
     restaurantId: string;
-    selectedDishes: number[];
+    selectedDishes: string[];
     onClearSelection: () => void;
 }
 

@@ -2,34 +2,26 @@ import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import {useMyRestaurant} from "../hooks/restaurant/useMyRestaurant.ts";
 import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
-import {useUpdateOpeningHours} from "../hooks/restaurant/useUpdateOpeningHours.ts";
 import {useManuallyOpenRestaurant} from "../hooks/restaurant/useManuallyOpenRestaurant.ts";
 import {useManuallyCloseRestaurant} from "../hooks/restaurant/useManuallyCloseRestaurant.ts";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import EmptyDashboard from "../components/restaurant/EmptyDashboard.tsx";
 import CreateOrManageMenuButton from "../components/restaurant/CreateOrManageMenuButton.tsx";
 import RestaurantOverview from "../components/restaurant/RestaurantOverview.tsx";
 import ManualControls from "../components/restaurant/ManualControls.tsx";
-import OpeningHoursForm from "../components/restaurant/OpeningHoursForm.tsx";
 import {useCreateMenu} from "../hooks/menu/useCreateMenu.ts";
 import {mapRestaurantDto} from "../model/restaurant.ts";
+import OpeningHoursCard from "../components/restaurant/OpeningHoursCard.tsx";
 
 export default function OwnerDashboard() {
     const {data: restaurant, isLoading, isError, refetch: refetchRestaurant} = useMyRestaurant();
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
-    const [hours, setHours] = useState<Record<string, string>>({});
 
-    const {mutateAsync: updateHours, isPending: savingHours} = useUpdateOpeningHours();
     const {mutateAsync: openRestaurant, isPending: opening} = useManuallyOpenRestaurant();
     const {mutateAsync: closeRestaurant, isPending: closing} = useManuallyCloseRestaurant();
     const {mutateAsync: createMenu} = useCreateMenu();
 
-    useEffect(() => {
-        if (restaurant?.openingHours?.schedule) {
-            setHours({...restaurant.openingHours.schedule});
-        }
-    }, [restaurant]);
 
     // MENU HANDLING
     const {data: menu, isLoading: menuLoading, isError: menuError, refetch} =
@@ -48,14 +40,6 @@ export default function OwnerDashboard() {
         } finally {
             setLoading(false);
         }
-    }
-
-    async function handleSaveHours(e: React.FormEvent) {
-        e.preventDefault();
-        if (!restaurant) return;
-        await updateHours({restaurantId: restaurant.id.id, schedule: hours});
-        alert("✅ Opening hours updated!");
-        await refetchRestaurant();
     }
 
     async function handleManual(action: "open" | "close") {
@@ -117,12 +101,9 @@ export default function OwnerDashboard() {
                     onOpen={() => handleManual("open")}
                     onClose={() => handleManual("close")}
                 />
-                <OpeningHoursForm
-                    hours={hours}
-                    saving={savingHours}
-                    onChange={(day, time) => setHours({...hours, [day]: time})}
-                    onSave={handleSaveHours}
-                />
+                <div className="mt-8">
+                    <OpeningHoursCard openingHours={restaurant.openingHours} />
+                </div>
             </main>
             <Footer/>
         </div>

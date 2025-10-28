@@ -1,3 +1,5 @@
+// dish.ts
+
 export interface Dish {
     id: string;
     name: string;
@@ -11,39 +13,48 @@ export interface Dish {
 
 export type DishType = "STARTER" | "MAIN" | "DESSERT";
 
-export type DishDto = {
-    id: string;
+// Matches backend JSON (nested ID object)
+export interface DishDto {
+    id?: { id: string } | string;
     name: string;
     type: string;
-    tags: string;
-    description: string;
+    tags?: string;
+    description?: string;
     price: number;
-    pictureUrl: string;
+    pictureUrl?: string;
     state: string;
-};
+}
 
-export type DishEditDto = {
+// For editing
+export interface DishEditDto {
     name: string;
     description: string;
     price: number;
     pictureUrl: string;
-};
+}
 
-// Mapper
+// Mapper: flattens backend DTO -> frontend Dish
 export function mapDishDto(dto: DishDto): Dish {
     const validTypes = ["STARTER", "MAIN", "DESSERT"] as const;
     const normalizedType = validTypes.includes(dto.type as DishType)
         ? (dto.type as DishType)
-        : "MAIN"; // fallback if backend sends something unexpected
+        : "MAIN";
+
+    // handle multiple possible id formats safely
+    const flattenedId =
+        (typeof dto.id === "object" && "id" in dto.id && dto.id.id) ||
+        (dto as any).dishId || // fallback if backend uses "dishId"
+        dto.id ||
+        "";
 
     return {
-        id: dto.id.toString(),
-        name: dto.name,
-        description: dto.description,
-        price: dto.price,
-        pictureUrl: dto.pictureUrl,
-        tags: dto.tags,
+        id: flattenedId?.toString() ?? "", // ✅ safe call
+        name: dto.name ?? "Unnamed Dish",
+        description: dto.description ?? "",
+        price: dto.price ?? 0,
+        pictureUrl: dto.pictureUrl ?? "",
+        tags: dto.tags ?? "",
         type: normalizedType,
-        state: dto.state,
+        state: dto.state ?? "UNPUBLISHED",
     };
 }

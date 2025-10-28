@@ -1,3 +1,26 @@
+// ✅ restaurant.ts — final version
+
+// Raw backend DTO (matches exactly what the backend sends)
+export interface RestaurantDto {
+    id: { id: string };
+    ownerId: { id: string };
+    name: string;
+    contactEmail: string;
+    pictureUrl?: string;
+    cuisineType: string;
+    priceCategory: string;
+    preparationTime: number;
+    openingHours?: string;
+    status: string;
+    address: {
+        street: string;
+        number: string;
+        postalCode: string;
+        city: string;
+    };
+}
+
+// Flattened model used throughout the frontend app
 export interface Restaurant {
     restaurantId: string;
     ownerId: string;
@@ -9,32 +32,44 @@ export interface Restaurant {
     preparationTime: number;
     openingHours?: string;
     status: string;
-
-    // ✅ Flat address fields
     street: string;
     number: string;
     postalCode: string;
     city: string;
 }
 
-// Your backend DTO (for example)
-export interface RestaurantDto extends Omit<Restaurant, "status"> {
-    status: string;
-}
-
-// Convert function
+// Mapper: converts backend DTO → flattened Restaurant model
 export function mapRestaurantDto(dto: RestaurantDto): Restaurant {
-    const validStatuses = ["OPEN_BY_SCHEDULE", "MANUALLY_OPEN", "CLOSED"] as const;
+    const validStatuses = [
+        "OPEN_BY_SCHEDULE",
+        "MANUALLY_OPEN",
+        "CLOSED",
+        "MANUALLY_CLOSED",
+    ] as const;
 
-    // if dto.status isn’t one of those, fall back to "CLOSED"
     const status = validStatuses.includes(dto.status as any)
         ? (dto.status as Restaurant["status"])
         : "CLOSED";
 
-    return {...dto, status};
+    return {
+        restaurantId: dto.id?.id ?? "",
+        ownerId: dto.ownerId?.id ?? "",
+        name: dto.name,
+        contactEmail: dto.contactEmail,
+        pictureUrl: dto.pictureUrl,
+        cuisineType: dto.cuisineType,
+        priceCategory: dto.priceCategory,
+        preparationTime: dto.preparationTime,
+        openingHours: dto.openingHours,
+        status,
+        street: dto.address?.street ?? "",
+        number: dto.address?.number ?? "",
+        postalCode: dto.address?.postalCode ?? "",
+        city: dto.address?.city ?? "",
+    };
 }
 
-// For create payload
+// DTO for creating a new restaurant
 export interface RestaurantCreateDto {
     name: string;
     address: {
@@ -53,6 +88,7 @@ export interface RestaurantCreateDto {
     };
 }
 
+// Utility list of supported cuisines
 export const cuisineTypes = [
     "All Cuisines",
     "Italian",
@@ -67,4 +103,3 @@ export const cuisineTypes = [
     "English",
     "Other",
 ];
-

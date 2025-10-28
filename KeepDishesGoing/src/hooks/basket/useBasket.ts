@@ -5,13 +5,7 @@ import {
     removeFromBasket,
     clearBasket,
 } from "../../services/basketService";
-
-export interface BasketItem {
-    dishId: number;
-    dishName: string;
-    quantity: number;
-    price: number;
-}
+import type {BasketItem} from "../../model/basket.ts";
 
 export function useBasket() {
     const queryClient = useQueryClient();

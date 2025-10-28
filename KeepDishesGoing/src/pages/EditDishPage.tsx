@@ -20,6 +20,7 @@ import {useDishState} from "../hooks/dish/useDishState.ts";
 
 export default function EditDishPage() {
     const {id: restaurantId, dishId} = useParams<{ id: string; dishId: string }>();
+    console.log("Params →", { restaurantId, dishId });
     const navigate = useNavigate();
 
     // fetch the dish data
@@ -215,7 +216,11 @@ export default function EditDishPage() {
                 <div className="flex items-center gap-4">
                     <button
                         onClick={() =>
-                            changeDishState({restaurantId: restaurantId!, dishId: dishId!, action: "publish"})
+                            changeDishState({
+                                restaurantId: restaurantId!,
+                                dishId: dishId!,
+                                action: "publish",
+                            })
                         }
                         disabled={isChangingState || dish?.state === "PUBLISHED"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
@@ -224,8 +229,8 @@ export default function EditDishPage() {
                                 : "bg-gray-200 hover:bg-green-500 hover:text-white"
                         }`}
                     >
-                        <CheckCircle className="h-4 w-4"/>
-                        Published
+                        <CheckCircle className="h-4 w-4" />
+                        {isChangingState ? "Publishing..." : "Published"}
                     </button>
 
                     <button
