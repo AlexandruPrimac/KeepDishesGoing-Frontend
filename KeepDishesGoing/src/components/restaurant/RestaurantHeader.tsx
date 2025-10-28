@@ -51,14 +51,14 @@ export default function RestaurantHeader({restaurant}: { restaurant: Restaurant 
                                 <div className="flex items-center gap-2">
                                     <Mail className="h-4 w-4"/>
                                     <span>
-                    Contact:{" "}
+                                        Contact:{" "}
                                         <a
                                             href={`mailto:${restaurant.contactEmail}`}
                                             className="underline hover:text-primary"
                                         >
-                      {restaurant.contactEmail}
-                    </a>
-                  </span>
+                                            {restaurant.contactEmail}
+                                        </a>
+                                    </span>
                                 </div>
 
                                 <div className="flex items-center gap-2 text-sm">

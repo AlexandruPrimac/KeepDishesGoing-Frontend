@@ -12,23 +12,22 @@ import {
     Utensils,
     XCircle,
 } from "lucide-react";
-import {Link, useNavigate, useParams} from "react-router-dom";
-import {useEffect, useState} from "react";
-import {useDish} from "../hooks/dish/useDish.ts";
-import {useEditDish} from "../hooks/dish/useEditDish.ts";
-import {useDishState} from "../hooks/dish/useDishState.ts";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useDish } from "../hooks/dish/useDish.ts";
+import { useEditDish } from "../hooks/dish/useEditDish.ts";
+import { useDishState } from "../hooks/dish/useDishState.ts";
 
 export default function EditDishPage() {
-    const {id: restaurantId, dishId} = useParams<{ id: string; dishId: string }>();
-    console.log("Params →", { restaurantId, dishId });
+    const { id: restaurantId, dishId } = useParams<{ id: string; dishId: string }>();
     const navigate = useNavigate();
 
     // fetch the dish data
-    const {data: dish, isLoading, isError} = useDish(restaurantId!, dishId!);
-    const {mutateAsync: editDish, isPending} = useEditDish();
+    const { data: dish, isLoading, isError, refetch } = useDish(restaurantId!, dishId!);
+    const { mutateAsync: editDish, isPending } = useEditDish();
 
-    // dish state
-    const {mutateAsync: changeDishState, isPending: isChangingState} = useDishState();
+    // dish state mutation
+    const { mutateAsync: changeDishState, isPending: isChangingState } = useDishState();
 
     const [formData, setFormData] = useState({
         name: "",
@@ -65,11 +64,20 @@ export default function EditDishPage() {
         };
 
         try {
-            await editDish({restaurantId, dishId, payload});
+            await editDish({ restaurantId, dishId, payload });
             navigate(`/owner/menu/${restaurantId}`);
         } catch (err) {
             console.error("Failed to edit dish:", err);
             alert("Something went wrong while saving the dish.");
+        }
+    }
+
+    async function handleStateChange(action: "publish" | "unpublish" | "outOfStock") {
+        try {
+            await changeDishState({ restaurantId: restaurantId!, dishId: dishId!, action });
+            await refetch(); // ✅ refresh UI instantly
+        } catch (err) {
+            console.error("Failed to change dish state:", err);
         }
     }
 
@@ -89,7 +97,7 @@ export default function EditDishPage() {
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
-            <Navbar/>
+            <Navbar />
 
             <main className="flex-1 container mx-auto px-4 py-8 space-y-8">
                 <div className="flex items-center justify-between mb-8">
@@ -97,7 +105,7 @@ export default function EditDishPage() {
                         to={`/owner/menu/${restaurantId}`}
                         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
                     >
-                        <ArrowLeft className="h-4 w-4"/> Back to Menu
+                        <ArrowLeft className="h-4 w-4" /> Back to Menu
                     </Link>
                     <h1 className="text-3xl font-serif font-bold">Edit Dish</h1>
                 </div>
@@ -109,12 +117,12 @@ export default function EditDishPage() {
                     {/* Name */}
                     <div>
                         <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                            <Utensils className="h-4 w-4"/> Name
+                            <Utensils className="h-4 w-4" /> Name
                         </label>
                         <input
                             type="text"
                             value={formData.name}
-                            onChange={(e) => setFormData({...formData, name: e.target.value})}
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                             className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                         />
                     </div>
@@ -124,7 +132,7 @@ export default function EditDishPage() {
                         <label className="text-sm font-medium text-muted-foreground">Category</label>
                         <select
                             value={formData.type}
-                            onChange={(e) => setFormData({...formData, type: e.target.value})}
+                            onChange={(e) => setFormData({ ...formData, type: e.target.value })}
                             className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                             disabled
                         >
@@ -137,14 +145,14 @@ export default function EditDishPage() {
                     {/* Price */}
                     <div>
                         <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                            <DollarSign className="h-4 w-4"/> Price (€)
+                            <DollarSign className="h-4 w-4" /> Price (€)
                         </label>
                         <input
                             type="number"
                             step="0.01"
                             min="0"
                             value={formData.price}
-                            onChange={(e) => setFormData({...formData, price: e.target.value})}
+                            onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                             className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                         />
                     </div>
@@ -152,11 +160,11 @@ export default function EditDishPage() {
                     {/* Tags */}
                     <div>
                         <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                            <Tag className="h-4 w-4"/> Tags
+                            <Tag className="h-4 w-4" /> Tags
                         </label>
                         <select
                             value={formData.tags}
-                            onChange={(e) => setFormData({...formData, tags: e.target.value})}
+                            onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
                             className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                             disabled
                         >
@@ -172,13 +180,11 @@ export default function EditDishPage() {
                     {/* Description */}
                     <div className="md:col-span-2">
                         <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                            <FileText className="h-4 w-4"/> Description
+                            <FileText className="h-4 w-4" /> Description
                         </label>
                         <textarea
                             value={formData.description}
-                            onChange={(e) =>
-                                setFormData({...formData, description: e.target.value})
-                            }
+                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                             className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                             rows={3}
                         />
@@ -187,14 +193,12 @@ export default function EditDishPage() {
                     {/* Picture URL */}
                     <div className="md:col-span-2">
                         <label className="text-sm font-medium text-muted-foreground flex items-center gap-1">
-                            <Image className="h-4 w-4"/> Picture URL
+                            <Image className="h-4 w-4" /> Picture URL
                         </label>
                         <input
                             type="text"
                             value={formData.pictureUrl}
-                            onChange={(e) =>
-                                setFormData({...formData, pictureUrl: e.target.value})
-                            }
+                            onChange={(e) => setFormData({ ...formData, pictureUrl: e.target.value })}
                             className="w-full mt-1 p-2 border border-gray-300 rounded-md"
                         />
                     </div>
@@ -206,22 +210,16 @@ export default function EditDishPage() {
                             disabled={isPending}
                             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-2 rounded-md font-medium hover:bg-primary/90 transition-colors disabled:opacity-50"
                         >
-                            <Save className="h-4 w-4"/>
+                            <Save className="h-4 w-4" />
                             {isPending ? "Saving..." : "Save Changes"}
                         </button>
                     </div>
                 </form>
 
-                {/* --- Dish state controls --- */}
+                {/* --- Dish state controls (same style, now updates instantly) --- */}
                 <div className="flex items-center gap-4">
                     <button
-                        onClick={() =>
-                            changeDishState({
-                                restaurantId: restaurantId!,
-                                dishId: dishId!,
-                                action: "publish",
-                            })
-                        }
+                        onClick={() => handleStateChange("publish")}
                         disabled={isChangingState || dish?.state === "PUBLISHED"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
                             dish?.state === "PUBLISHED"
@@ -230,13 +228,13 @@ export default function EditDishPage() {
                         }`}
                     >
                         <CheckCircle className="h-4 w-4" />
-                        {isChangingState ? "Publishing..." : "Published"}
+                        {isChangingState && dish?.state !== "PUBLISHED"
+                            ? "Publishing..."
+                            : "Published"}
                     </button>
 
                     <button
-                        onClick={() =>
-                            changeDishState({restaurantId: restaurantId!, dishId: dishId!, action: "unpublish"})
-                        }
+                        onClick={() => handleStateChange("unpublish")}
                         disabled={isChangingState || dish?.state === "UNPUBLISHED"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
                             dish?.state === "UNPUBLISHED"
@@ -244,14 +242,14 @@ export default function EditDishPage() {
                                 : "bg-gray-200 hover:bg-blue-500 hover:text-white"
                         }`}
                     >
-                        <XCircle className="h-4 w-4"/>
-                        Unpublished
+                        <XCircle className="h-4 w-4" />
+                        {isChangingState && dish?.state !== "UNPUBLISHED"
+                            ? "Unpublishing..."
+                            : "Unpublished"}
                     </button>
 
                     <button
-                        onClick={() =>
-                            changeDishState({restaurantId: restaurantId!, dishId: dishId!, action: "outOfStock"})
-                        }
+                        onClick={() => handleStateChange("outOfStock")}
                         disabled={isChangingState || dish?.state === "OUT_OF_STOCK"}
                         className={`px-4 py-2 rounded-md font-medium flex items-center gap-2 transition-colors ${
                             dish?.state === "OUT_OF_STOCK"
@@ -259,13 +257,15 @@ export default function EditDishPage() {
                                 : "bg-gray-200 hover:bg-yellow-400 hover:text-white"
                         }`}
                     >
-                        <AlertTriangle className="h-4 w-4"/>
-                        Out of Stock
+                        <AlertTriangle className="h-4 w-4" />
+                        {isChangingState && dish?.state !== "OUT_OF_STOCK"
+                            ? "Updating..."
+                            : "Out of Stock"}
                     </button>
                 </div>
             </main>
 
-            <Footer/>
+            <Footer />
         </div>
     );
 }

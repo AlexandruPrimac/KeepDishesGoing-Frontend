@@ -12,6 +12,7 @@ import ManageMenuPage from "./pages/ManageMenuPage.tsx";
 import EditDishPage from "./pages/EditDishPage.tsx";
 import {Toaster} from "sonner";
 import BasketPage from "./pages/BasketPage.tsx";
+import CheckoutPage from "./pages/CheckoutPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -30,9 +31,10 @@ function App() {
                         <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>}/>
                         <Route path="/owner/restaurants/:id/dishes/:dishId/edit"
                                element={<RouteGuard><EditDishPage/></RouteGuard>}/>
-                        <Route path="/basket" element={<BasketPage />} />
+                        <Route path="/basket" element={<BasketPage/>}/>
+                        <Route path="/checkout" element={<CheckoutPage/>}/>
                     </Routes>
-                    <Toaster position="top-right" richColors closeButton />
+                    <Toaster position="top-right" richColors closeButton/>
                 </BrowserRouter>
             </SecurityContextProvider>
         </QueryClientProvider>
