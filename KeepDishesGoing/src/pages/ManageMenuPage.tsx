@@ -1,17 +1,17 @@
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import { ArrowLeft, ClipboardList } from "lucide-react";
-import { Link, useParams } from "react-router";
-import { useRestaurantMenuOwner } from "../hooks/menu/useRestaurantMenuOwner.ts";
-import { useState } from "react";
+import {ArrowLeft, ClipboardList} from "lucide-react";
+import {Link, useParams} from "react-router";
+import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
+import {useState} from "react";
 import AddDishForm from "../components/dish/AddDishForm.tsx";
 import SchedulePublishForm from "../components/dish/SchedulePublishForm.tsx";
 import OwnerDishCard from "../components/dish/OwnerDishCard.tsx";
-import { mapDishDto } from "../model/dish.ts";
+import {mapDishDto} from "../model/dish.ts";
 
 export default function OwnerMenuPage() {
-    const { id: restaurantId } = useParams<{ id: string }>();
-    const { data: menu, isLoading, isError, refetch } = useRestaurantMenuOwner(restaurantId!);
+    const {id: restaurantId} = useParams<{ id: string }>();
+    const {data: menu, isLoading, isError, refetch} = useRestaurantMenuOwner(restaurantId!);
     const [selectedDishes, setSelectedDishes] = useState<string[]>([]);
 
     function toggleDishSelection(id: string) {
@@ -36,7 +36,7 @@ export default function OwnerMenuPage() {
 
     return (
         <div className="min-h-screen flex flex-col bg-background">
-            <Navbar />
+            <Navbar/>
             <main className="flex-1 container mx-auto px-4 py-8 space-y-10">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8">
@@ -44,17 +44,18 @@ export default function OwnerMenuPage() {
                         to="/owner/dashboard"
                         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
                     >
-                        <ArrowLeft className="h-4 w-4" />
+                        <ArrowLeft className="h-4 w-4"/>
                         Back to Dashboard
                     </Link>
+
                     <h1 className="text-3xl font-serif font-bold flex items-center gap-2">
-                        <ClipboardList className="h-6 w-6" />
+                        <ClipboardList className="h-6 w-6"/>
                         Manage Menu
                     </h1>
                 </div>
 
                 {/* Forms */}
-                <AddDishForm restaurantId={restaurantId!} onSuccess={refetch} />
+                <AddDishForm restaurantId={restaurantId!} onSuccess={refetch}/>
                 <SchedulePublishForm
                     restaurantId={restaurantId!}
                     selectedDishes={selectedDishes}
@@ -90,7 +91,7 @@ export default function OwnerMenuPage() {
                     )}
                 </section>
             </main>
-            <Footer />
+            <Footer/>
         </div>
     );
 }

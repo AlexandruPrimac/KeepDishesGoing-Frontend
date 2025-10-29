@@ -1,4 +1,4 @@
-import {LogIn, LogOut, ShoppingCart, Utensils} from "lucide-react"
+import {ListOrdered, LogIn, LogOut, ShoppingCart, Utensils} from "lucide-react"
 import {HashLink} from "react-router-hash-link"
 import {Link} from "react-router";
 import {keycloak} from "../../context/SecurityContextProvider.tsx";
@@ -82,6 +82,22 @@ export default function Navbar() {
                         className="relative flex items-center text-gray-700 hover:text-primary transition-colors"
                     >
                         <ShoppingCart className="h-6 w-6"/>
+                        {itemCount > 0 && (
+                            <span
+                                className="absolute -top-2 -right-2 bg-primary text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center"
+                            >
+                        {itemCount}
+                        </span>
+                        )}
+                    </Link>
+
+                    {/* 🧺 My orders Icon */}
+                    <Link
+                        to="/orders"
+                        className="relative flex items-center text-gray-700 hover:text-primary transition-colors"
+                    >
+                        <ListOrdered  className="h-6 w-6"/>
+                        My Orders
                         {itemCount > 0 && (
                             <span
                                 className="absolute -top-2 -right-2 bg-primary text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center"
