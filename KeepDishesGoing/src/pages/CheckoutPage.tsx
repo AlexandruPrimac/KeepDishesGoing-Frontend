@@ -39,28 +39,18 @@ export default function CheckoutPage() {
 
         // ✅ Send checkout payload with customer info
         try {
-            // 🧾 1️⃣ Create order
+            // ✅ Create order and capture ID
             const orderResponse = await checkoutMutation.mutateAsync(form);
-            console.log("📦 Order Response:", orderResponse); // 👈 ADD THIS
-            toast.success("Order created!");
-
-            // 💳 2️⃣ Start payment
-            const orderId = orderResponse?.orderId; // adjust based on console output
-            console.log("🆔 Order ID:", orderId); // 👈 ADD THIS
+            console.log("📦 Order Response:", orderResponse);
+            const orderId = orderResponse.orderId;
 
             if (!orderId) throw new Error("Order ID missing after checkout");
+            console.log("🆔 Using orderId for payment:", orderId);
 
-            const paymentData = await paymentSession.mutateAsync(orderId);
-            console.log("💳 Payment Data:", paymentData); // 👈 ADD THIS
-
-            const { url } = paymentData;
-            console.log("🔗 Redirect URL:", url); // 👈 ADD THIS
-
-            if (!url) throw new Error("Payment URL missing");
-
-            window.location.href = url;
+            // 💳 Start payment
+            const { url } = await paymentSession.mutateAsync(orderId);
+            window.location.href = url; // redirect to Stripe
         } catch (err) {
-            console.error("❌ Error:", err); // 👈 ADD THIS
             toast.error("Checkout or payment failed. Please try again.");
         }
     }

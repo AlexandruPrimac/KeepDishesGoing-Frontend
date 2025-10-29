@@ -15,6 +15,8 @@ import BasketPage from "./pages/BasketPage.tsx";
 import CheckoutPage from "./pages/CheckoutPage.tsx";
 import PaymentSuccessPage from "./pages/PaymentSuccessPage.tsx";
 import PaymentCancelPage from "./pages/PaymentCancelPage.tsx";
+import TrackOrderPage from "./pages/TrackOrderPage.tsx";
+import OrdersClientPage from "./pages/OrdersClientPage.tsx";
 
 const queryClient = new QueryClient()
 
@@ -35,8 +37,10 @@ function App() {
                                element={<RouteGuard><EditDishPage/></RouteGuard>}/>
                         <Route path="/basket" element={<BasketPage/>}/>
                         <Route path="/checkout" element={<CheckoutPage/>}/>
-                        <Route path="/success" element={<PaymentSuccessPage />} />
-                        <Route path="/cancel" element={<PaymentCancelPage />} />
+                        <Route path="/success" element={<PaymentSuccessPage/>}/>
+                        <Route path="/cancel" element={<PaymentCancelPage/>}/>
+                        <Route path="/orders" element={<OrdersClientPage />} />
+                        <Route path="/orders/:orderId" element={<TrackOrderPage />} />
                     </Routes>
                     <Toaster position="top-right" richColors closeButton/>
                 </BrowserRouter>
