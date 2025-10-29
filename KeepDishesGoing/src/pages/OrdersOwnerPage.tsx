@@ -1,10 +1,11 @@
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import {ArrowLeft, ListChecks} from "lucide-react";
+import {ArrowLeft, Clock, ListChecks, MapPin, RefreshCw} from "lucide-react";
 import {Link, useParams} from "react-router";
 import {useState} from "react";
 import type {RestaurantOrderStatus} from "../model/restaurantOrders.ts";
 import {useAcceptOrder, useOwnerOrders, useReadyOrder, useRejectOrder} from "../hooks/order/useOwnerOrders.ts";
+import {OrderActions} from "../components/owner/OrderActions.tsx";
 
 
 export default function OwnerOrdersPage() {
@@ -16,18 +17,41 @@ export default function OwnerOrdersPage() {
     const reject = useRejectOrder(restaurantId!, status);
     const ready = useReadyOrder(restaurantId!, status);
 
-    // Simple helper for status color tags
     const statusColor = (s: RestaurantOrderStatus) => {
         switch (s) {
             case "SUBMITTED":
-                return "bg-yellow-100 text-yellow-800";
+                return "bg-amber-100 text-amber-800 border-amber-200";
             case "ACCEPTED":
-                return "bg-emerald-100 text-emerald-800";
+                return "bg-emerald-100 text-emerald-800 border-emerald-200";
             case "REJECTED":
-                return "bg-rose-100 text-rose-800";
+                return "bg-rose-100 text-rose-800 border-rose-200";
             case "READY_FOR_PICKUP":
-                return "bg-indigo-100 text-indigo-800";
+                return "bg-blue-100 text-blue-800 border-blue-200";
         }
+    };
+
+    const statusLabel = (s: RestaurantOrderStatus) => {
+        switch (s) {
+            case "SUBMITTED":
+                return "Pending";
+            case "ACCEPTED":
+                return "Accepted";
+            case "REJECTED":
+                return "Rejected";
+            case "READY_FOR_PICKUP":
+                return "Ready";
+        }
+    };
+
+    const formatDateTime = (dateString: string) => {
+        const date = new Date(dateString);
+        return date.toLocaleString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
     };
 
     if (isLoading)
@@ -48,110 +72,129 @@ export default function OwnerOrdersPage() {
         <div className="min-h-screen flex flex-col bg-background">
             <Navbar/>
 
-            <main className="flex-1 container mx-auto px-4 py-8 space-y-10">
+            <main className="flex-1 container mx-auto px-4 py-8">
                 {/* Header */}
-                <div className="flex items-center justify-between mb-8">
+                <div className="mb-8">
                     <Link
                         to="/owner/dashboard"
-                        className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+                        className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-4"
                     >
                         <ArrowLeft className="h-4 w-4"/>
                         Back to Dashboard
                     </Link>
 
-                    <h1 className="text-3xl font-serif font-bold flex items-center gap-2">
-                        <ListChecks className="h-6 w-6"/>
-                        Manage Orders
-                    </h1>
-                </div>
-
-                {/* Filters */}
-                <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-3">
-                        <label className="text-sm text-muted-foreground">Filter by status:</label>
-                        <select
-                            className="border rounded-md px-2 py-1"
-                            value={status ?? ""}
-                            onChange={(e) =>
-                                setStatus(
-                                    (e.target.value || undefined) as RestaurantOrderStatus | undefined
-                                )
-                            }
-                        >
-                            <option value="">All</option>
-                            <option value="SUBMITTED">Pending</option>
-                            <option value="ACCEPTED">Accepted</option>
-                            <option value="READY_FOR_PICKUP">Ready</option>
-                            <option value="REJECTED">Rejected</option>
-                        </select>
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <h1 className="text-4xl font-serif font-bold mb-1 flex items-center gap-3">
+                                <ListChecks className="h-8 w-8"/>
+                                Order Management
+                            </h1>
+                            <p className="text-muted-foreground">Review and manage incoming orders</p>
+                        </div>
                     </div>
-
-                    <button
-                        onClick={() => refetch()}
-                        className="px-3 py-1 border rounded hover:bg-accent transition-colors"
-                    >
-                        Refresh
-                    </button>
                 </div>
 
-                {/* Orders Table */}
-                <section className="space-y-4">
+                {/* Filters Card */}
+                <div className="bg-card border border-border rounded-lg p-6 mb-6 shadow-sm">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                            <label className="text-sm font-medium text-foreground">Filter by status:</label>
+                            <select
+                                className="border border-input rounded-md px-4 py-2 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                                value={status ?? ""}
+                                onChange={(e) =>
+                                    setStatus(
+                                        (e.target.value || undefined) as RestaurantOrderStatus | undefined
+                                    )
+                                }
+                            >
+                                <option value="">All Orders</option>
+                                <option value="SUBMITTED">Pending</option>
+                                <option value="ACCEPTED">Accepted</option>
+                                <option value="READY_FOR_PICKUP">Ready for Pickup</option>
+                                <option value="REJECTED">Rejected</option>
+                            </select>
+                        </div>
+
+                        <button
+                            onClick={() => refetch()}
+                            className="inline-flex items-center gap-2 px-4 py-2 border border-input rounded-md bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+                        >
+                            <RefreshCw className="h-4 w-4"/>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                {/* Orders Section */}
+                <section>
                     {(!orders || orders.length === 0) ? (
-                        <p className="text-center text-muted-foreground">No orders found.</p>
+                        <div className="bg-card border border-border rounded-lg p-12 text-center">
+                            <ListChecks className="h-12 w-12 text-muted-foreground mx-auto mb-4"/>
+                            <p className="text-muted-foreground text-lg">No orders found.</p>
+                            <p className="text-muted-foreground text-sm mt-2">
+                                Orders will appear here when customers place them.
+                            </p>
+                        </div>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full border-separate border-spacing-y-2">
-                                <thead>
-                                <tr className="text-left text-sm text-muted-foreground">
-                                    <th>Customer</th>
-                                    <th>Address</th>
-                                    <th>Items</th>
-                                    <th>Total</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                {orders.map((order) => (
-                                    <tr key={order.orderId} className="bg-white shadow-sm">
-                                        <td className="p-3">
-                                            <div className="font-medium">{order.customerName}</div>
-                                        </td>
-                                        <td className="p-3 text-sm">{order.deliveryAddress}</td>
-                                        <td className="p-3 text-sm">
-                                            {order.items.map((i) => (
-                                                <div key={i.id}>
-                                                    {i.quantity} × {i.name}
+                        <div className="space-y-4">
+                            {orders.map((order) => (
+                                <div key={order.orderId} className="bg-card border border-border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                                    <div className="p-6">
+                                        <div className="flex items-start justify-between mb-4">
+                                            <div>
+                                                <h3 className="font-semibold text-lg mb-2">{order.customerName}</h3>
+                                                <div className="flex items-start gap-2 text-sm text-muted-foreground mb-1">
+                                                    <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0"/>
+                                                    <span>{order.deliveryAddress}</span>
                                                 </div>
-                                            ))}
-                                        </td>
-                                        <td className="p-3">{Number(order.totalPrice).toFixed(2)} €</td>
-                                        <td className="p-3">
-                                                <span
-                                                    className={`px-2 py-1 text-xs rounded ${statusColor(order.status)}`}
-                                                >
-                                                    {order.status}
+                                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                                    <Clock className="h-4 w-4 flex-shrink-0"/>
+                                                    <span>{formatDateTime(order.placedAt)}</span>
+                                                </div>
+                                            </div>
+                                            <div className="text-right">
+                                                <span className={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-full border ${statusColor(order.status)}`}>
+                                                    {statusLabel(order.status)}
                                                 </span>
-                                            {order.rejectionReason && (
-                                                <div className="text-xs text-rose-500 mt-1">
-                                                    {order.rejectionReason}
-                                                </div>
-                                            )}
-                                        </td>
-                                        <td className="p-3">
-                                            <OrderActions
-                                                orderId={order.orderId}
-                                                restaurantId={restaurantId!}
-                                                status={order.status}
-                                                accept={accept}
-                                                reject={reject}
-                                                ready={ready}
-                                            />
-                                        </td>
-                                    </tr>
-                                ))}
-                                </tbody>
-                            </table>
+                                                <p className="text-lg font-bold mt-2">{Number(order.totalPrice).toFixed(2)} €</p>
+                                            </div>
+                                        </div>
+
+                                        {/* Order Items */}
+                                        <div className="mb-4 pb-4 border-b border-border">
+                                            <h4 className="text-sm font-medium text-muted-foreground mb-2">Order Items:</h4>
+                                            <div className="space-y-1">
+                                                {order.items.map((i) => (
+                                                    <div key={i.id} className="flex justify-between text-sm">
+                                                        <span>
+                                                            <span className="font-medium">{i.quantity}×</span> {i.name}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* Rejection Reason */}
+                                        {order.rejectionReason && (
+                                            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-md">
+                                                <p className="text-xs font-medium text-rose-800">Rejection Reason:</p>
+                                                <p className="text-sm text-rose-700">{order.rejectionReason}</p>
+                                            </div>
+                                        )}
+
+                                        {/* Actions */}
+                                        <OrderActions
+                                            orderId={order.orderId}
+                                            restaurantId={restaurantId!}
+                                            status={order.status}
+                                            accept={accept}
+                                            reject={reject}
+                                            ready={ready}
+                                        />
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     )}
                 </section>
@@ -160,53 +203,4 @@ export default function OwnerOrdersPage() {
             <Footer/>
         </div>
     );
-}
-
-/** Small inline action component */
-function OrderActions({orderId, status, accept, reject, ready}: any) {
-    const [reason, setReason] = useState("");
-
-    if (status === "SUBMITTED") {
-        return (
-            <div className="flex gap-2 items-center">
-                <button
-                    onClick={() => accept.mutate(orderId)}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded"
-                >
-                    Accept
-                </button>
-                <input
-                    className="border rounded px-2 py-1 text-sm"
-                    placeholder="Rejection reason"
-                    value={reason}
-                    onChange={(e) => setReason(e.target.value)}
-                    style={{width: 150}}
-                />
-                <button
-                    onClick={() =>
-                        reject.mutate({
-                            orderId,
-                            reason: reason || "Rejected by owner",
-                        })
-                    }
-                    className="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded"
-                >
-                    Reject
-                </button>
-            </div>
-        );
-    }
-
-    if (status === "ACCEPTED") {
-        return (
-            <button
-                onClick={() => ready.mutate(orderId)}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded"
-            >
-                Mark Ready
-            </button>
-        );
-    }
-
-    return <span className="text-muted-foreground text-sm">No actions</span>;
 }

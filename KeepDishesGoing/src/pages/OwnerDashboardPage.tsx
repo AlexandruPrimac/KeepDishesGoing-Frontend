@@ -12,8 +12,8 @@ import ManualControls from "../components/restaurant/ManualControls.tsx";
 import {useCreateMenu} from "../hooks/menu/useCreateMenu.ts";
 import {mapRestaurantDto} from "../model/restaurant.ts";
 import OpeningHoursCard from "../components/restaurant/OpeningHoursCard.tsx";
-import {Link} from "react-router";
 import {ListChecks} from "lucide-react";
+import {Link} from "react-router";
 
 export default function OwnerDashboard() {
     const {data: restaurant, isLoading, isError, refetch: refetchRestaurant} = useMyRestaurant();
@@ -81,21 +81,23 @@ export default function OwnerDashboard() {
                         <h1 className="text-4xl font-serif font-bold mb-1">Restaurant Dashboard</h1>
                         <p className="text-muted-foreground">Manage your restaurant and menu</p>
                     </div>
+                    {/* Action buttons grouped together */}
+                    <div className="flex items-center gap-3">
+                        <Link
+                            to={`/owner/orders/${restaurant.id.id}`}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+                        >
+                            <ListChecks className="h-4 w-4"/>
+                            View Orders
+                        </Link>
 
-                    <CreateOrManageMenuButton
-                        hasMenu={hasMenu}
-                        restaurantId={restaurant.id.id}
-                        loading={loading}
-                        onCreate={handleCreateMenu}
-                    />
-                    {/* 🟢 NEW: Go to Orders button */}
-                    <Link
-                        to={`/owner/orders/${restaurant.id.id}`}
-                        className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
-                    >
-                        <ListChecks className="h-4 w-4" />
-                        View Orders
-                    </Link>
+                        <CreateOrManageMenuButton
+                            hasMenu={hasMenu}
+                            restaurantId={restaurant.id.id}
+                            loading={loading}
+                            onCreate={handleCreateMenu}
+                        />
+                    </div>
                 </div>
 
                 {message && (
@@ -112,7 +114,7 @@ export default function OwnerDashboard() {
                     onClose={() => handleManual("close")}
                 />
                 <div className="mt-8">
-                    <OpeningHoursCard openingHours={restaurant.openingHours} />
+                    <OpeningHoursCard openingHours={restaurant.openingHours}/>
                 </div>
             </main>
             <Footer/>
