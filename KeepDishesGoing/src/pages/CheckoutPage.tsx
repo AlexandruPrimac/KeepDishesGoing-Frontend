@@ -8,11 +8,13 @@ import { toast } from "sonner";
 import { ArrowLeft, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import {usePaymentSession} from "../hooks/payment/usePaymentSession.ts";
 
 export default function CheckoutPage() {
     const { basket } = useBasket();
     const { data: validation, refetch, isFetching } = useBasketValidation(true);
     const checkoutMutation = useMutation({ mutationFn: checkoutBasket });
+    const paymentSession = usePaymentSession();
 
     const [form, setForm] = useState({
         customerName: "",
@@ -37,10 +39,29 @@ export default function CheckoutPage() {
 
         // ✅ Send checkout payload with customer info
         try {
-            await checkoutMutation.mutateAsync(form);
-            toast.success("✅ Checkout successful!");
+            // 🧾 1️⃣ Create order
+            const orderResponse = await checkoutMutation.mutateAsync(form);
+            console.log("📦 Order Response:", orderResponse); // 👈 ADD THIS
+            toast.success("Order created!");
+
+            // 💳 2️⃣ Start payment
+            const orderId = orderResponse?.orderId; // adjust based on console output
+            console.log("🆔 Order ID:", orderId); // 👈 ADD THIS
+
+            if (!orderId) throw new Error("Order ID missing after checkout");
+
+            const paymentData = await paymentSession.mutateAsync(orderId);
+            console.log("💳 Payment Data:", paymentData); // 👈 ADD THIS
+
+            const { url } = paymentData;
+            console.log("🔗 Redirect URL:", url); // 👈 ADD THIS
+
+            if (!url) throw new Error("Payment URL missing");
+
+            window.location.href = url;
         } catch (err) {
-            toast.error("❌ Checkout failed. Please try again.");
+            console.error("❌ Error:", err); // 👈 ADD THIS
+            toast.error("Checkout or payment failed. Please try again.");
         }
     }
 
