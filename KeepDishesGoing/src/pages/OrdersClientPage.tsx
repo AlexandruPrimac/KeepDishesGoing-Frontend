@@ -4,13 +4,13 @@ import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import { useOrders } from "../hooks/order/useAllOrders";
 import {toast} from "sonner";
-import OrderCard from "../components/order/OrderCard.tsx";
+import OrderCardClient from "../components/order/OrderCardClient.tsx";
 
 
 /**
  * OrdersClientPage
  * Displays all orders placed by the current user.
- * Handles loading and error states, and uses OrderCard to render each order.
+ * Handles loading and error states, and uses OrderCardClient to render each order.
  */
 export default function OrdersClientPage() {
     const { data: orders, isLoading, isError } = useOrders();
@@ -47,7 +47,7 @@ export default function OrdersClientPage() {
                 {!isLoading && !isError && orders?.length > 0 && (
                     <div className="grid gap-4">
                         {orders.map((order: any) => (
-                            <OrderCard key={order.id} order={order} />
+                            <OrderCardClient key={order.id} order={order} />
                         ))}
                     </div>
                 )}

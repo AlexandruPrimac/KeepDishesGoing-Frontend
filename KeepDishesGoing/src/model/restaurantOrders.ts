@@ -1,3 +1,5 @@
+import type {BaseOrder} from "./baseOrder.ts";
+
 export type RestaurantOrderStatus =
     | "SUBMITTED"
     | "ACCEPTED"
@@ -5,21 +7,20 @@ export type RestaurantOrderStatus =
     | "READY_FOR_PICKUP";
 
 export interface RestaurantOrderItem {
-    id: string;        // UUID
+    id: string;
     dishId: number;
     name: string;
     quantity: number;
-    price: string;     // number or string depending on API
+    price: string;
 }
 
-export interface RestaurantOrderView {
-    orderId: string;             // UUID
-    restaurantId: string;        // UUID
-    customerName: string;
+/**
+ * What the restaurant owner sees in their dashboard.
+ */
+export interface RestaurantOrderView extends BaseOrder {
     deliveryAddress: string;
-    totalPrice: string;
+    totalPrice: string; // still string because API sends it as text
     status: RestaurantOrderStatus;
-    placedAt: string;
     rejectionReason?: string | null;
     items: RestaurantOrderItem[];
 }
