@@ -75,7 +75,7 @@ export default function OwnerMenuPage() {
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {Object.values(menu.dishes).map((rawDish: any) => {
-                                const dish = mapDishDto(rawDish); // ✅ flatten id properly
+                                const dish = mapDishDto(rawDish); // flatten id properly
 
                                 return (
                                     <OwnerDishCard

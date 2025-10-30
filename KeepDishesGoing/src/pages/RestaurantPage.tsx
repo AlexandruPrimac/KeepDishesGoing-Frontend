@@ -3,7 +3,7 @@ import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import {ArrowLeft} from "lucide-react";
 import LoadingState from "../components/common/LoadingState.tsx";
-import ErrorScreen from "../components/common/ErrorScreen.tsx";
+import ErrorState from "../components/common/ErrorState.tsx";
 import RestaurantHeader from "../components/restaurant/RestaurantHeader.tsx";
 import RestaurantMenuSection from "../components/restaurant/RestaurantMenuSection.tsx";
 import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
@@ -21,7 +21,7 @@ export default function RestaurantPage() {
         return <LoadingState message="Loading restaurant details..."/>;
 
     if (isError || !restaurantDto)
-        return <ErrorScreen message="Failed to load restaurant data."/>;
+        return <ErrorState message="Failed to load restaurant data."/>;
 
 
     const restaurant = mapRestaurantDto(restaurantDto);
