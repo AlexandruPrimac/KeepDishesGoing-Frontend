@@ -1,7 +1,11 @@
-import axios from "axios";
+import { api } from "./api";
 import type { Basket, BasketItem } from "../model/basket";
 
-const API_BASE = "http://localhost:8080/api/orders";
+/**
+ * Base path for all basket-related endpoints.
+ * Automatically resolved against the API base URL from the `api` instance.
+ */
+const API_BASE = "/api/orders";
 
 /**
  * Map backend structure → frontend model
@@ -9,12 +13,14 @@ const API_BASE = "http://localhost:8080/api/orders";
 function mapBasketResponse(data: any): Basket {
     return {
         restaurantId: data.restaurantId ?? "",
-        items: (data.items || []).map((item: any): BasketItem => ({
-            dishId: item.dishId ?? 0,
-            name: item.name ?? "Unknown Dish",
-            quantity: item.quantity ?? 0,
-            price: item.price ?? 0,
-        })),
+        items: (data.items || []).map(
+            (item: any): BasketItem => ({
+                dishId: item.dishId ?? 0,
+                name: item.name ?? "Unknown Dish",
+                quantity: item.quantity ?? 0,
+                price: item.price ?? 0,
+            })
+        ),
         totalPrice: data.totalPrice ?? 0,
     };
 }
@@ -23,8 +29,8 @@ function mapBasketResponse(data: any): Basket {
  * Fetch current basket
  */
 export async function getBasket(): Promise<Basket> {
-    const res = await axios.get(API_BASE);
-    return mapBasketResponse(res.data);
+    const { data } = await api.get(API_BASE);
+    return mapBasketResponse(data);
 }
 
 /**
@@ -37,21 +43,21 @@ export async function addToBasket(dishData: {
     price: number;
     quantity: number;
 }): Promise<Basket> {
-    const res = await axios.post(`${API_BASE}/add`, dishData);
-    return mapBasketResponse(res.data);
+    const { data } = await api.post(`${API_BASE}/add`, dishData);
+    return mapBasketResponse(data);
 }
 
 /**
  * Remove dish from basket
  */
 export async function removeFromBasket(dishId: number): Promise<Basket> {
-    const res = await axios.delete(`${API_BASE}/remove/${dishId}`);
-    return mapBasketResponse(res.data);
+    const { data } = await api.delete(`${API_BASE}/remove/${dishId}`);
+    return mapBasketResponse(data);
 }
 
 /**
  * Clear basket
  */
 export async function clearBasket(): Promise<void> {
-    await axios.delete(`${API_BASE}/clear`);
+    await api.delete(`${API_BASE}/clear`);
 }
