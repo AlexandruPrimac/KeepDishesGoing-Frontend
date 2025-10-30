@@ -8,14 +8,14 @@ const API_BASE = "http://localhost:8080/api/orders";
  */
 function mapBasketResponse(data: any): Basket {
     return {
-        restaurantId: data.restaurantId?.id ?? "",
+        restaurantId: data.restaurantId ?? "",
         items: (data.items || []).map((item: any): BasketItem => ({
-            dishId: item.dishId?.id ?? 0,
+            dishId: item.dishId ?? 0, // ✅ no .id
             name: item.name ?? "Unknown Dish",
             quantity: item.quantity ?? 0,
             price: item.price ?? 0,
         })),
-        totalPrice: data.totalPrice?.amount ?? 0,
+        totalPrice: data.totalPrice ?? 0, // ✅ no .amount
     };
 }
 

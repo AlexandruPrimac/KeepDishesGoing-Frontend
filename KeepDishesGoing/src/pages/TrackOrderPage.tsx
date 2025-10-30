@@ -70,9 +70,9 @@ export default function TrackOrderPage() {
 
                     <div className="flex items-center justify-between">
                         <span className="font-medium text-gray-900">Total:</span>
-                        <span className="font-bold text-primary">
-                            €{order.total.toFixed(2)}
-                        </span>
+                        <p>
+                            Total: €{order?.totalPrice != null ? order.totalPrice.toFixed(2) : "0.00"}
+                        </p>
                     </div>
                 </div>
 
@@ -80,15 +80,15 @@ export default function TrackOrderPage() {
                     <h2 className="text-lg font-semibold mb-3">Customer Information</h2>
                     <p>
                         <span className="font-medium">Name:</span>{" "}
-                        {order.customer.name}
+                        {order.customerName}
                     </p>
                     <p>
                         <span className="font-medium">Address:</span>{" "}
-                        {order.customer.address}
+                        {order.address}
                     </p>
                     <p>
                         <span className="font-medium">Email:</span>{" "}
-                        {order.customer.email}
+                        {order.email}
                     </p>
                 </div>
 
