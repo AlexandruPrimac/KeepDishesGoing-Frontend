@@ -1,5 +1,5 @@
 import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {updateDishState} from "../../services/dishService.ts";
+import {updateDishState} from "../../../services/dishService.ts";
 import {toast} from "sonner";
 
 export function useDishState() {

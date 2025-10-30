@@ -1,5 +1,5 @@
 import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {manuallyCloseRestaurant} from "../../services/restaurantService.ts";
+import {manuallyCloseRestaurant} from "../../../services/restaurantService.ts";
 
 export function useManuallyCloseRestaurant() {
     const queryClient = useQueryClient();

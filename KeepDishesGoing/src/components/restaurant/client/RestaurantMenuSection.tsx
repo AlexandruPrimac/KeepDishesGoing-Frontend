@@ -2,7 +2,7 @@ import { useState } from "react";
 import PublicDishCard from "../../dish/client/PublicDishCard.tsx";
 import DishFilters from "../../dish/client/DishFilters.tsx";
 import DishSorting from "../../dish/client/DishSorting.tsx";
-import { useDishes } from "../../../hooks/dish/useDishes.ts";
+import { useDishes } from "../../../hooks/dish/client/useDishes.ts";
 import type { Dish } from "../../../model/dish.ts";
 
 interface RestaurantMenuSectionProps {

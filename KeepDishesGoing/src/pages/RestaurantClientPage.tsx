@@ -6,9 +6,9 @@ import LoadingState from "../components/common/LoadingState.tsx";
 import ErrorState from "../components/common/ErrorState.tsx";
 import RestaurantHeader from "../components/restaurant/owner/dashboard/RestaurantHeader.tsx";
 import RestaurantMenuSection from "../components/restaurant/client/RestaurantMenuSection.tsx";
-import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
+import {useRestaurantById} from "../hooks/restaurant/client/useRestaurantById.ts";
 import {type Dish, mapDishDto} from "../model/dish.ts";
-import {useRestaurantMenuClient} from "../hooks/menu/useRestaurantMenuClient.ts";
+import {useRestaurantMenuClient} from "../hooks/menu/client/useRestaurantMenuClient.ts";
 import {mapRestaurantDto} from "../model/restaurant.ts";
 
 /**

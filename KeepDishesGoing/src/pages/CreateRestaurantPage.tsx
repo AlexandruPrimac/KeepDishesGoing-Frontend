@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
-import { useCreateRestaurant } from "../hooks/restaurant/useCreateRestaurant";
+import { useCreateRestaurant } from "../hooks/restaurant/owner/useCreateRestaurant.ts";
 import type { RestaurantCreateDto } from "../model/restaurant";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";

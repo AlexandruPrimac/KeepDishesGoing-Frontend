@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {DollarSign, FileText, Image, Plus, Tag, Utensils} from "lucide-react";
-import {useCreateDish} from "../../../hooks/dish/useCreateDish.ts";
+import {useCreateDish} from "../../../hooks/dish/owner/useCreateDish.ts";
 
 interface AddDishFormProps {
     restaurantId: string;

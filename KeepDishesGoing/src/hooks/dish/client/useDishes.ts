@@ -1,6 +1,6 @@
 import {useQuery} from "@tanstack/react-query";
-import type {Dish} from "../../model/dish.ts";
-import {fetchDishes} from "../../services/dishService.ts";
+import type {Dish} from "../../../model/dish.ts";
+import {fetchDishes} from "../../../services/dishService.ts";
 
 export function useDishes(
     restaurantId: string,

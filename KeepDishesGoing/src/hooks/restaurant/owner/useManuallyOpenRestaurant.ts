@@ -1,4 +1,4 @@
-import {manuallyOpenRestaurant} from "../../services/restaurantService.ts";
+import {manuallyOpenRestaurant} from "../../../services/restaurantService.ts";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 
 export function useManuallyOpenRestaurant() {

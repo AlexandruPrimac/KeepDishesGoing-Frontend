@@ -2,7 +2,7 @@ import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import {ArrowLeft, ClipboardList} from "lucide-react";
 import {Link, useParams} from "react-router";
-import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
+import {useRestaurantMenuOwner} from "../hooks/menu/owner/useRestaurantMenuOwner.ts";
 import {useState} from "react";
 import AddDishForm from "../components/dish/owner/AddDishForm.tsx";
 import SchedulePublishForm from "../components/dish/owner/SchedulePublishForm.tsx";

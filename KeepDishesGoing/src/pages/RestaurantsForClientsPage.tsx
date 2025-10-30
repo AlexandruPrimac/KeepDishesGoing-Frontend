@@ -4,7 +4,7 @@ import Footer from "../components/common/Footer.tsx";
 import RestaurantHero from "../components/restaurant/client/RestaurantsForClients.tsx";
 import RestaurantFilters from "../components/restaurant/client/RestaurantsFilters.tsx";
 import RestaurantList from "../components/restaurant/client/RestaurantList.tsx";
-import { useFilteredRestaurants } from "../hooks/restaurant/useFilteredRestaurants.ts";
+import { useFilteredRestaurants } from "../hooks/restaurant/client/useFilteredRestaurants.ts";
 
 /**
  * RestaurantsForClientsPage

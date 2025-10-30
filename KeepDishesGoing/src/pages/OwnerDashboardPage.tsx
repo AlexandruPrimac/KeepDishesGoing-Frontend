@@ -3,11 +3,11 @@ import Footer from "../components/common/Footer.tsx";
 import {useState} from "react";
 import {Link} from "react-router";
 import {ListChecks} from "lucide-react";
-import {useMyRestaurant} from "../hooks/restaurant/useMyRestaurant.ts";
-import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
-import {useManuallyOpenRestaurant} from "../hooks/restaurant/useManuallyOpenRestaurant.ts";
-import {useManuallyCloseRestaurant} from "../hooks/restaurant/useManuallyCloseRestaurant.ts";
-import {useCreateMenu} from "../hooks/menu/useCreateMenu.ts";
+import {useMyRestaurant} from "../hooks/restaurant/owner/useMyRestaurant.ts";
+import {useRestaurantMenuOwner} from "../hooks/menu/owner/useRestaurantMenuOwner.ts";
+import {useManuallyOpenRestaurant} from "../hooks/restaurant/owner/useManuallyOpenRestaurant.ts";
+import {useManuallyCloseRestaurant} from "../hooks/restaurant/owner/useManuallyCloseRestaurant.ts";
+import {useCreateMenu} from "../hooks/menu/owner/useCreateMenu.ts";
 import {mapRestaurantDto} from "../model/restaurant.ts";
 
 import EmptyDashboard from "../components/restaurant/owner/dashboard/EmptyDashboard.tsx";
