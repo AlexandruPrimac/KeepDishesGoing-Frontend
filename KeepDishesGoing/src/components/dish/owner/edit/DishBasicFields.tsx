@@ -1,6 +1,6 @@
 import { Utensils, DollarSign, Tag } from "lucide-react";
 import type {FieldErrors, UseFormRegister} from "react-hook-form";
-import type {DishFormData} from "../../../pages/EditDishPage.tsx";
+import type {DishFormData} from "../../../../pages/EditDishPage.tsx";
 
 interface DishBasicFieldsProps {
     register: UseFormRegister<DishFormData>;

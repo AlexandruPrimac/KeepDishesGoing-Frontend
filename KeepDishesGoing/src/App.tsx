@@ -2,7 +2,7 @@ import './App.css'
 import HomePage from "./pages/HomePage.tsx";
 import RestaurantsForClientsPage from "./pages/RestaurantsForClientsPage.tsx";
 import {BrowserRouter, Route, Routes} from "react-router";
-import RestaurantPage from "./pages/RestaurantPage.tsx";
+import RestaurantClientPage from "./pages/RestaurantClientPage.tsx";
 import CreateRestaurantPage from "./pages/CreateRestaurantPage.tsx";
 import SecurityContextProvider from "./context/SecurityContextProvider.tsx";
 import {RouteGuard} from "./components/routeGuard/RouteGuard.tsx";
@@ -30,7 +30,7 @@ function App() {
                     <Routes>
                         <Route path="/" element={<HomePage/>}/>
                         <Route path="/restaurants" element={<RestaurantsForClientsPage/>}/>
-                        <Route path="/restaurant/:id" element={<RestaurantPage/>}/>
+                        <Route path="/restaurant/:id" element={<RestaurantClientPage/>}/>
                         <Route path="/restaurant/create" element={<RouteGuard><CreateRestaurantPage/></RouteGuard>}/>
                         <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
                         <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>}/>

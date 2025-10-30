@@ -1,10 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-    getBasket,
-    addToBasket,
-    removeFromBasket,
-    clearBasket,
-} from "../../services/basketService";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {addToBasket, clearBasket, getBasket, removeFromBasket,} from "../../services/basketService";
 import type {BasketItem} from "../../model/basket.ts";
 
 export function useBasket() {
@@ -17,17 +12,17 @@ export function useBasket() {
 
     const addDishMutation = useMutation({
         mutationFn: addToBasket,
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ["basket"] }),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ["basket"]}),
     });
 
     const removeDishMutation = useMutation({
         mutationFn: removeFromBasket,
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ["basket"] }),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ["basket"]}),
     });
 
     const clearBasketMutation = useMutation({
         mutationFn: clearBasket,
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ["basket"] }),
+        onSuccess: () => queryClient.invalidateQueries({queryKey: ["basket"]}),
     });
 
     // derived values (safe even if basket is undefined)

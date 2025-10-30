@@ -1,15 +1,15 @@
-import { XCircle } from "lucide-react";
+import {XCircle} from "lucide-react";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
-import { Link } from "react-router-dom";
+import {Link} from "react-router-dom";
 
 export default function PaymentCancelPage() {
     return (
         <div className="min-h-screen flex flex-col bg-background">
-            <Navbar />
+            <Navbar/>
 
             <main className="flex flex-col items-center justify-center flex-grow px-4 text-center">
-                <XCircle className="text-red-500 w-16 h-16 mb-4" />
+                <XCircle className="text-red-500 w-16 h-16 mb-4"/>
                 <h1 className="text-3xl font-serif font-bold mb-2">Payment Canceled</h1>
                 <p className="text-muted-foreground mb-6 max-w-md">
                     Your payment was canceled. No charges were made to your account.
@@ -31,7 +31,7 @@ export default function PaymentCancelPage() {
                 </div>
             </main>
 
-            <Footer />
+            <Footer/>
         </div>
     );
 }

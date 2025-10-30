@@ -1,5 +1,5 @@
 import {Timer} from "lucide-react";
-import {cuisineTypes} from "../../model/restaurant.ts";
+import {cuisineTypes} from "../../../model/restaurant.ts";
 
 interface RestaurantFiltersProps {
     selectedCuisine: string;
@@ -43,7 +43,7 @@ export default function RestaurantFilters({
                     ))}
                 </div>
 
-                {/* 💸 Price Category Buttons */}
+                {/* Price Category Buttons */}
                 <div className="flex flex-wrap gap-3 justify-center">
                     {priceCategories.map((price) => (
                         <button
@@ -71,7 +71,7 @@ export default function RestaurantFilters({
                     ))}
                 </div>
 
-                {/* ⏱️ Prep Time Slider */}
+                {/* Prep Time Slider */}
                 <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-6">
                     <div className="flex items-center gap-2 text-muted-foreground">
                         <Timer className="h-4 w-4"/>

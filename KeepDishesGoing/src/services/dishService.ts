@@ -67,6 +67,6 @@ export async function fetchDishes(
         { params }
     );
 
-    // ✅ Flatten dishId → id and normalize structure
+    // Flatten dishId → id and normalize structure
     return (response.data || []).map(mapDishDto);
 }

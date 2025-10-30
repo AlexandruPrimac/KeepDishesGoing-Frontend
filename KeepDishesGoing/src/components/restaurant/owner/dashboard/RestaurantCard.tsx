@@ -1,6 +1,6 @@
 import { Clock, MapPin, Utensils } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Restaurant } from "../../model/restaurant";
+import type { Restaurant } from "../../../../model/restaurant.ts";
 
 interface RestaurantCardProps {
     restaurant: Restaurant;

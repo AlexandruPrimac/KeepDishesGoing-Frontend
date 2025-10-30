@@ -17,18 +17,18 @@ export function useDishState() {
         }) => updateDishState(restaurantId, dishId, action),
 
         onSuccess: (_, { restaurantId, action }) => {
-            // ✅ Refresh all menu / dish queries for this restaurant
+            // Refresh all menu / dish queries for this restaurant
             queryClient.invalidateQueries({ queryKey: ["restaurantMenu", restaurantId] });
             queryClient.invalidateQueries({ queryKey: ["sortedDishes", restaurantId] });
             queryClient.invalidateQueries({ queryKey: ["filteredDishes", restaurantId] });
 
-            // ✅ User feedback toast
+            // User feedback toast
             toast.success(
                 action === "publish"
                     ? "✅ Dish published successfully!"
                     : action === "unpublish"
-                        ? "📦 Dish unpublished."
-                        : "🚫 Dish marked as out of stock."
+                        ? "Dish unpublished."
+                        : "Dish marked as out of stock."
             );
         },
 

@@ -1,5 +1,5 @@
 import {DollarSign, MapPin, Utensils} from "lucide-react";
-import type {Restaurant} from "../../model/restaurant.ts";
+import type {Restaurant} from "../../../../model/restaurant.ts";
 
 
 export default function RestaurantOverview({restaurant}: { restaurant: Restaurant }) {

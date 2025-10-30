@@ -1,7 +1,7 @@
 // components/restaurant/create/AddressSection.tsx
 import { MapPin } from "lucide-react";
 import type {FieldErrors, UseFormRegister} from "react-hook-form";
-import type {RestaurantFormData} from "../../../pages/CreateRestaurantPage.tsx";
+import type {RestaurantFormData} from "../../../../pages/CreateRestaurantPage.tsx";
 
 
 interface AddressSectionProps {

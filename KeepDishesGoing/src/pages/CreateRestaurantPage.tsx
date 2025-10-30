@@ -5,12 +5,12 @@ import { useCreateRestaurant } from "../hooks/restaurant/useCreateRestaurant";
 import type { RestaurantCreateDto } from "../model/restaurant";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import RestaurantFormHeader from "../components/restaurant/create/RestaurantFormHeader";
-import AddressSection from "../components/restaurant/create/AddressSection";
-import RestaurantDetailsSection from "../components/restaurant/create/RestaurantDetailsSection";
-import OpeningHoursSection from "../components/restaurant/create/OpeningHoursSection";
-import SubmitButton from "../components/restaurant/create/SubmitButton";
-import BasicInfoSection from "../components/restaurant/create/BasicInfoSession.tsx";
+import RestaurantFormHeader from "../components/restaurant/owner/create/RestaurantFormHeader";
+import AddressSection from "../components/restaurant/owner/create/AddressSection";
+import RestaurantDetailsSection from "../components/restaurant/owner/create/RestaurantDetailsSection";
+import OpeningHoursSection from "../components/restaurant/owner/create/OpeningHoursSection";
+import SubmitButton from "../components/restaurant/owner/create/SubmitButton";
+import BasicInfoSection from "../components/restaurant/owner/create/BasicInfoSession.tsx";
 
 export type RestaurantFormData = {
     name: string;

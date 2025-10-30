@@ -1,26 +1,35 @@
-import {useState} from "react";
+import { useState } from "react";
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
-import RestaurantHero from "../components/restaurant/RestaurantsForClients.tsx";
-import RestaurantFilters from "../components/restaurant/RestaurantsFilters.tsx";
-import RestaurantList from "../components/restaurant/RestaurantList.tsx";
-import {useFilteredRestaurants} from "../hooks/restaurant/useFilteredRestaurants.ts";
+import RestaurantHero from "../components/restaurant/client/RestaurantsForClients.tsx";
+import RestaurantFilters from "../components/restaurant/client/RestaurantsFilters.tsx";
+import RestaurantList from "../components/restaurant/client/RestaurantList.tsx";
+import { useFilteredRestaurants } from "../hooks/restaurant/useFilteredRestaurants.ts";
 
+/**
+ * RestaurantsForClientsPage
+ * Displays a searchable and filterable list of available restaurants for customers.
+ * Combines server-side filtering (via query) with local search (frontend filter).
+ */
 export default function RestaurantsForClientsPage() {
-    // 🔹 State for filters
+    // State for client-side search and filter controls
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedCuisine, setSelectedCuisine] = useState("All Cuisines");
     const [selectedPrice, setSelectedPrice] = useState("All Prices");
     const [maxPrepTime, setMaxPrepTime] = useState(60);
 
-    // 🔹 Fetch restaurants directly from backend (no debounce)
-    const {data: restaurants, isLoading, isError} = useFilteredRestaurants(
+    // Fetch filtered restaurants directly from backend (reacts instantly to filter changes)
+    const {
+        data: restaurants,
+        isLoading,
+        isError,
+    } = useFilteredRestaurants(
         selectedCuisine !== "All Cuisines" ? selectedCuisine : undefined,
         selectedPrice !== "All Prices" ? selectedPrice : undefined,
         maxPrepTime
     );
 
-    // 🔹 Local search (frontend filter)
+    // Apply an additional local text search on top of the backend filters
     const filteredRestaurants =
         restaurants?.filter(
             (r) =>
@@ -31,12 +40,12 @@ export default function RestaurantsForClientsPage() {
 
     return (
         <div className="min-h-screen flex flex-col bg-gray-50">
-            <Navbar/>
+            <Navbar />
 
-            {/* 🔍 Hero + Search */}
-            <RestaurantHero searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
+            {/* Hero section with search input */}
+            <RestaurantHero searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
-            {/* 🍝 Filters (Cuisine, Price, Time) */}
+            {/* Filter controls for cuisine, price, and preparation time */}
             <RestaurantFilters
                 selectedCuisine={selectedCuisine}
                 setSelectedCuisine={setSelectedCuisine}
@@ -46,7 +55,7 @@ export default function RestaurantsForClientsPage() {
                 setMaxPrepTime={setMaxPrepTime}
             />
 
-            {/* 📋 Restaurant List */}
+            {/* Restaurant listing grid */}
             <main className="py-12 flex-1">
                 <div className="container mx-auto px-4">
                     <RestaurantList
@@ -57,7 +66,7 @@ export default function RestaurantsForClientsPage() {
                 </div>
             </main>
 
-            <Footer/>
+            <Footer />
         </div>
     );
 }

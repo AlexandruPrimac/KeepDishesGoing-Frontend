@@ -1,8 +1,8 @@
 import { ShoppingCart, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import type { Dish } from "../../model/dish";
-import { useBasket } from "../../hooks/basket/useBasket";
+import type { Dish } from "../../../model/dish.ts";
+import { useBasket } from "../../../hooks/basket/useBasket.ts";
 
 interface PublicDishCardProps {
     dish: Dish;

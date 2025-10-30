@@ -1,13 +1,13 @@
 import { useState } from "react";
-import PublicDishCard from "../dish/PublicDishCard";
-import DishFilters from "../dish/DishFilters";
-import DishSorting from "../dish/DishSorting";
-import { useDishes } from "../../hooks/dish/useDishes";
-import type { Dish } from "../../model/dish";
+import PublicDishCard from "../../dish/client/PublicDishCard.tsx";
+import DishFilters from "../../dish/client/DishFilters.tsx";
+import DishSorting from "../../dish/client/DishSorting.tsx";
+import { useDishes } from "../../../hooks/dish/useDishes.ts";
+import type { Dish } from "../../../model/dish.ts";
 
 interface RestaurantMenuSectionProps {
     restaurantId: string;
-    initialDishes?: Dish[]; // ✅ optional preloaded dishes
+    initialDishes?: Dish[];
 }
 
 export default function RestaurantMenuSection({
@@ -21,7 +21,7 @@ export default function RestaurantMenuSection({
 
     const effectiveType = selectedType === "ALL TYPES" ? undefined : selectedType;
 
-    // ✅ Fetch live dishes with filters/sorting
+    // Fetch live dishes with filters/sorting
     const { data: fetchedDishes = [], isLoading } = useDishes(
         restaurantId,
         effectiveType,
@@ -30,7 +30,7 @@ export default function RestaurantMenuSection({
         sortDirection
     );
 
-    // ✅ Decide which set to render: preloaded or fetched
+    // Decide which set to render: preloaded or fetched
     const dishes = fetchedDishes.length > 0 ? fetchedDishes : initialDishes;
 
     return (
@@ -38,7 +38,7 @@ export default function RestaurantMenuSection({
             <div className="container mx-auto px-4">
                 <h2 className="text-2xl font-serif font-bold mb-6 text-center">Menu</h2>
 
-                {/* ✅ Filters + Sorting */}
+                {/* Filters + Sorting */}
                 <div className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-5 px-4 items-start">
                         <div className="flex justify-center md:justify-start">
@@ -61,7 +61,7 @@ export default function RestaurantMenuSection({
                     </div>
                 </div>
 
-                {/* ✅ Dishes grid */}
+                {/* Dishes grid */}
                 {isLoading ? (
                     <p className="text-center text-muted-foreground mt-6">Loading dishes...</p>
                 ) : dishes.length === 0 ? (

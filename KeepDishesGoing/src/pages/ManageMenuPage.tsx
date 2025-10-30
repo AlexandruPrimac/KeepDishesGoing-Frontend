@@ -4,9 +4,9 @@ import {ArrowLeft, ClipboardList} from "lucide-react";
 import {Link, useParams} from "react-router";
 import {useRestaurantMenuOwner} from "../hooks/menu/useRestaurantMenuOwner.ts";
 import {useState} from "react";
-import AddDishForm from "../components/dish/AddDishForm.tsx";
-import SchedulePublishForm from "../components/dish/SchedulePublishForm.tsx";
-import OwnerDishCard from "../components/dish/OwnerDishCard.tsx";
+import AddDishForm from "../components/dish/owner/AddDishForm.tsx";
+import SchedulePublishForm from "../components/dish/owner/SchedulePublishForm.tsx";
+import OwnerDishCard from "../components/dish/owner/OwnerDishCard.tsx";
 import {mapDishDto} from "../model/dish.ts";
 
 export default function OwnerMenuPage() {

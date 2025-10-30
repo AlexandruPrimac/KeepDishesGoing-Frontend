@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { Order } from "../../model/order";
+import type { Order } from "../../../model/order.ts";
 
 /**
  * OrderCardClient

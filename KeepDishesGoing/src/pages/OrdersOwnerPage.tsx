@@ -10,9 +10,9 @@ import {
     useRejectOrder,
 } from "../hooks/order/useOwnerOrders";
 import {toast} from "sonner";
-import OrdersHeader from "../components/owner/order/OrdersHeader.tsx";
-import OrdersFilter from "../components/owner/order/OrdersFilter.tsx";
-import OrdersList from "../components/owner/order/OrdersList.tsx";
+import OrdersHeader from "../components/order/owner/OrdersHeader.tsx";
+import OrdersFilter from "../components/order/owner/OrdersFilter.tsx";
+import OrdersList from "../components/order/owner/OrdersList.tsx";
 
 
 /**

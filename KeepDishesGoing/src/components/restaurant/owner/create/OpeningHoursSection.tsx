@@ -1,7 +1,7 @@
 // components/restaurant/create/OpeningHoursSection.tsx
 import { Calendar } from "lucide-react";
 import type {UseFormRegister} from "react-hook-form";
-import type {RestaurantFormData} from "../../../pages/CreateRestaurantPage.tsx";
+import type {RestaurantFormData} from "../../../../pages/CreateRestaurantPage.tsx";
 
 interface OpeningHoursSectionProps {
     register: UseFormRegister<RestaurantFormData>;

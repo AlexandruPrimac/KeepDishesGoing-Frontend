@@ -11,8 +11,8 @@ import { useEditDish } from "../hooks/dish/useEditDish";
 import { useDishState } from "../hooks/dish/useDishState";
 import LoadingState from "../components/common/LoadingState";
 import ErrorState from "../components/common/ErrorState";
-import EditDishForm from "../components/dish/edt/EditDishForm.tsx";
-import DishStateControls from "../components/dish/edt/DishStateControls.tsx";
+import EditDishForm from "../components/dish/owner/edit/EditDishForm.tsx";
+import DishStateControls from "../components/dish/owner/edit/DishStateControls.tsx";
 
 export type DishFormData = {
     name: string;

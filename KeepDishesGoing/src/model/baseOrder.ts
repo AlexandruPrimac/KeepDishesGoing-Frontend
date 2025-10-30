@@ -2,7 +2,7 @@ export interface BaseOrder {
     orderId: string;
     restaurantId: string;
     customerName: string;
-    totalPrice: number | string; // ✅ allow both
+    totalPrice: number | string;
     status: string;
     placedAt: string;
 }

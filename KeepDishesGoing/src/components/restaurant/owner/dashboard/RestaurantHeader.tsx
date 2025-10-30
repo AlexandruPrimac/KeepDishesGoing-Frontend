@@ -1,5 +1,5 @@
 import {Clock, DollarSign, Mail, MapPin, Utensils} from "lucide-react";
-import type {Restaurant} from "../../model/restaurant.ts";
+import type {Restaurant} from "../../../../model/restaurant.ts";
 
 
 export default function RestaurantHeader({restaurant}: { restaurant: Restaurant }) {

@@ -1,7 +1,7 @@
 // components/restaurant/create/BasicInfoSection.tsx
 import { ChefHat, Mail, ImageIcon } from "lucide-react";
 import type {FieldErrors, UseFormRegister} from "react-hook-form";
-import type {RestaurantFormData} from "../../../pages/CreateRestaurantPage.tsx";
+import type {RestaurantFormData} from "../../../../pages/CreateRestaurantPage.tsx";
 import FormField from "./FormField.tsx";
 
 

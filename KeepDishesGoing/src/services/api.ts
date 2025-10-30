@@ -17,7 +17,7 @@ api.interceptors.request.use(async (config) => {
             config.headers.Authorization = `Bearer ${keycloak.token}`;
         }
     } catch (err) {
-        console.warn("⚠️ Failed to refresh token:", err);
+        console.warn("Failed to refresh token:", err);
         // Optionally redirect to login
     }
     return config;

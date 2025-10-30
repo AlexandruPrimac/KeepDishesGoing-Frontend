@@ -1,4 +1,4 @@
-import RestaurantCard from "./RestaurantCard.tsx";
+import RestaurantCard from "../owner/dashboard/RestaurantCard.tsx";
 
 interface RestaurantListProps {
     restaurants: any[];

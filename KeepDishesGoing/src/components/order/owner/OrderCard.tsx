@@ -1,5 +1,5 @@
 import {Clock, MapPin} from "lucide-react";
-import {OrderActions} from "../OrderActions.tsx";
+import {OrderActions} from "./OrderActions.tsx";
 import {formatDateTime, statusColor, statusLabel} from "./OrderUtils.tsx";
 
 

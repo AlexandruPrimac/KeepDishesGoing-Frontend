@@ -1,9 +1,9 @@
 // components/restaurant/create/RestaurantDetailsSection.tsx
 import { Utensils, Clock } from "lucide-react";
-import { cuisineTypes } from "../../../model/restaurant";
-import FormField from "./FormField";
+import { cuisineTypes } from "../../../../model/restaurant.ts";
+import FormField from "./FormField.tsx";
 import type {FieldErrors, UseFormRegister} from "react-hook-form";
-import type {RestaurantFormData} from "../../../pages/CreateRestaurantPage.tsx";
+import type {RestaurantFormData} from "../../../../pages/CreateRestaurantPage.tsx";
 
 interface RestaurantDetailsSectionProps {
     register: UseFormRegister<RestaurantFormData>;

@@ -1,10 +1,10 @@
 import { Save } from "lucide-react";
 
-import DishBasicFields from "./DishBasicFields";
-import DishDescriptionField from "./DishDescriptionField";
-import DishPictureField from "./DishPictureField";
+import DishBasicFields from "./DishBasicFields.tsx";
+import DishDescriptionField from "./DishDescriptionField.tsx";
+import DishPictureField from "./DishPictureField.tsx";
 import type {FieldErrors, UseFormRegister} from "react-hook-form";
-import type {DishFormData} from "../../../pages/EditDishPage.tsx";
+import type {DishFormData} from "../../../../pages/EditDishPage.tsx";
 
 interface EditDishFormProps {
     register: UseFormRegister<DishFormData>;

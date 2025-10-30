@@ -1,13 +1,22 @@
 import {Link, useParams} from "react-router-dom";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
+import {Loader2} from "lucide-react";
 import {useOrder} from "../hooks/order/useOrder";
-import {CheckCircle, Loader2} from "lucide-react";
+import TrackOrderHeader from "../components/order/client/TrackOrderHeader.tsx";
+import TrackOrderCustomerInfo from "../components/order/client/TrackOrderCustomerInfo.tsx";
+import TrackOrderDetails from "../components/order/client/TrackOrderDetailtsProps.tsx";
 
+/**
+ * TrackOrderPage
+ * Displays detailed tracking information for a specific customer order.
+ * Fetches order data using the orderId from URL params.
+ */
 export default function TrackOrderPage() {
     const {orderId} = useParams();
     const {data: order, isLoading, isError} = useOrder(orderId!);
 
+    // Loading state
     if (isLoading) {
         return (
             <div className="min-h-screen flex flex-col">
@@ -20,6 +29,7 @@ export default function TrackOrderPage() {
         );
     }
 
+    // Error or missing order state
     if (isError || !order) {
         return (
             <div className="min-h-screen flex flex-col">
@@ -40,64 +50,30 @@ export default function TrackOrderPage() {
         );
     }
 
+    // Main order view
     return (
         <div className="min-h-screen flex flex-col bg-background">
             <Navbar/>
 
             <main className="flex-grow container mx-auto px-4 py-10 max-w-3xl">
-                <div className="text-center mb-10">
-                    <h1 className="text-3xl font-serif font-bold mb-2">
-                        Track Your Order
-                    </h1>
-                    <p className="text-muted-foreground text-sm">
-                        Order ID: {order.id}
-                    </p>
-                </div>
+                {/* Header with title and ID */}
+                <TrackOrderHeader orderId={order.id}/>
 
-                <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
-                    <div className="flex items-center justify-between mb-4">
-                        <span className="font-medium text-gray-900">Status:</span>
-                        <span
-                            className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                                order.status === "PAID"
-                                    ? "bg-green-100 text-green-700"
-                                    : "bg-yellow-100 text-yellow-700"
-                            }`}
-                        >
-                            {order.status}
-                        </span>
-                    </div>
+                {/* Status and total summary */}
+                <TrackOrderDetails status={order.status} totalPrice={order.totalPrice}/>
 
-                    <div className="flex items-center justify-between">
-                        <span className="font-medium text-gray-900">Total:</span>
-                        <p>
-                            Total: €{order?.totalPrice != null ? order.totalPrice.toFixed(2) : "0.00"}
-                        </p>
-                    </div>
-                </div>
+                {/* Customer info */}
+                <TrackOrderCustomerInfo
+                    name={order.customerName}
+                    email={order.email}
+                />
 
-                <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
-                    <h2 className="text-lg font-semibold mb-3">Customer Information</h2>
-                    <p>
-                        <span className="font-medium">Name:</span>{" "}
-                        {order.customerName}
-                    </p>
-                    <p>
-                        <span className="font-medium">Address:</span>{" "}
-                        {order.address}
-                    </p>
-                    <p>
-                        <span className="font-medium">Email:</span>{" "}
-                        {order.email}
-                    </p>
-                </div>
-
+                {/* Back link */}
                 <div className="text-center mt-10">
                     <Link
                         to="/restaurants"
                         className="inline-flex items-center gap-2 bg-primary text-white px-6 py-2 rounded-md hover:bg-primary/90 transition"
                     >
-                        <CheckCircle className="w-5 h-5"/>
                         Back to Restaurants
                     </Link>
                 </div>

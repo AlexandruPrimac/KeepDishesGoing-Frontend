@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import { useOrders } from "../hooks/order/useAllOrders";
 import {toast} from "sonner";
-import OrderCardClient from "../components/order/OrderCardClient.tsx";
+import OrderCardClient from "../components/order/client/OrderCardClient.tsx";
 
 
 /**

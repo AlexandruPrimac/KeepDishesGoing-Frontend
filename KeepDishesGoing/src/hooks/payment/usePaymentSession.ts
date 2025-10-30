@@ -5,7 +5,7 @@ export function usePaymentSession() {
     return useMutation({
         mutationFn: async (orderId: string) => {
             const res = await createPaymentSession(orderId);
-            return res.data; // ✅ ensure you return res.data, not res
+            return res.data;
         },
     });
 }

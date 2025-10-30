@@ -6,6 +6,6 @@ export function useRestaurantById(id: string) {
     return useQuery<RestaurantDto>({
         queryKey: ["restaurant", id],
         queryFn: () => fetchRestaurantById(id),
-        enabled: !!id, // only fetch when id is provided
+        enabled: !!id,
     });
 }

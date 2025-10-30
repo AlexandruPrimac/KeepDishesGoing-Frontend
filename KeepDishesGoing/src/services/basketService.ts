@@ -10,12 +10,12 @@ function mapBasketResponse(data: any): Basket {
     return {
         restaurantId: data.restaurantId ?? "",
         items: (data.items || []).map((item: any): BasketItem => ({
-            dishId: item.dishId ?? 0, // ✅ no .id
+            dishId: item.dishId ?? 0,
             name: item.name ?? "Unknown Dish",
             quantity: item.quantity ?? 0,
             price: item.price ?? 0,
         })),
-        totalPrice: data.totalPrice ?? 0, // ✅ no .amount
+        totalPrice: data.totalPrice ?? 0,
     };
 }
 
