@@ -15,6 +15,7 @@ import CreateOrManageMenuButton from "../components/restaurant/owner/dashboard/C
 import ManualControls from "../components/restaurant/owner/dashboard/ManualControls.tsx";
 import OpeningHoursCard from "../components/restaurant/owner/dashboard/OpeningHoursCard.tsx";
 import RestaurantOverview from "../components/restaurant/owner/dashboard/RestaurantOverview.tsx";
+import {toast} from "sonner";
 
 /**
  * OwnerDashboard
@@ -76,7 +77,7 @@ export default function OwnerDashboard() {
         if (!restaurant) return;
         const fn = action === "open" ? openRestaurant : closeRestaurant;
         await fn(restaurant.id.id);
-        alert(`Restaurant ${action}ed successfully.`); // Will later be replaced with toast
+        toast.success(`Restaurant ${action} successfully.`);
         await refetchRestaurant();
     }
 
