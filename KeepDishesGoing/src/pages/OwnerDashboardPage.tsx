@@ -7,13 +7,14 @@ import {useManuallyCloseRestaurant} from "../hooks/restaurant/useManuallyCloseRe
 import {useState} from "react";
 import EmptyDashboard from "../components/restaurant/EmptyDashboard.tsx";
 import CreateOrManageMenuButton from "../components/restaurant/CreateOrManageMenuButton.tsx";
-import RestaurantOverview from "../components/restaurant/RestaurantOverview.tsx";
+
 import ManualControls from "../components/restaurant/ManualControls.tsx";
 import {useCreateMenu} from "../hooks/menu/useCreateMenu.ts";
 import {mapRestaurantDto} from "../model/restaurant.ts";
 import OpeningHoursCard from "../components/restaurant/OpeningHoursCard.tsx";
 import {ListChecks} from "lucide-react";
 import {Link} from "react-router";
+import RestaurantOverview from "../components/restaurant/RestaurantOverview.tsx";
 
 export default function OwnerDashboard() {
     const {data: restaurant, isLoading, isError, refetch: refetchRestaurant} = useMyRestaurant();
@@ -35,10 +36,10 @@ export default function OwnerDashboard() {
             setLoading(true);
             setMessage(null);
             await createMenu(restaurant.id.id);
-            setMessage("✅ Menu created successfully!");
+            setMessage("Menu created successfully!");
             await refetch();
         } catch {
-            setMessage("❌ Failed to create menu. Please try again.");
+            setMessage("Failed to create menu. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -48,7 +49,7 @@ export default function OwnerDashboard() {
         if (!restaurant) return;
         const fn = action === "open" ? openRestaurant : closeRestaurant;
         await fn(restaurant.id.id);
-        alert(`✅ Restaurant ${action}ed successfully.`);
+        alert(`Restaurant ${action}ed successfully.`);
         await refetchRestaurant();
     }
 

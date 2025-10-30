@@ -1,4 +1,3 @@
-// src/model/basket.ts
 export interface BasketItem {
     dishId: number;
     name: string;

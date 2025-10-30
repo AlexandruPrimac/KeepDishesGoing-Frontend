@@ -2,8 +2,8 @@ import {Link, useParams} from "react-router";
 import Navbar from "../components/common/Navbar.tsx";
 import Footer from "../components/common/Footer.tsx";
 import {ArrowLeft} from "lucide-react";
-import LoadingScreen from "../components/screens/LoadingScreen.tsx";
-import ErrorScreen from "../components/screens/ErrorScreen.tsx";
+import LoadingState from "../components/common/LoadingState.tsx";
+import ErrorScreen from "../components/common/ErrorScreen.tsx";
 import RestaurantHeader from "../components/restaurant/RestaurantHeader.tsx";
 import RestaurantMenuSection from "../components/restaurant/RestaurantMenuSection.tsx";
 import {useRestaurantById} from "../hooks/restaurant/useRestaurantById.ts";
@@ -18,7 +18,7 @@ export default function RestaurantPage() {
     const {data: menu, isLoading: isMenuLoading} = useRestaurantMenuClient(id!);
 
     if (isLoading || isMenuLoading)
-        return <LoadingScreen message="Loading restaurant details..."/>;
+        return <LoadingState message="Loading restaurant details..."/>;
 
     if (isError || !restaurantDto)
         return <ErrorScreen message="Failed to load restaurant data."/>;
@@ -43,7 +43,7 @@ export default function RestaurantPage() {
             </div>
 
             <RestaurantHeader restaurant={restaurant}/>
-            <RestaurantMenuSection restaurantId={id!} initialDishes={dishes} />
+            <RestaurantMenuSection restaurantId={id!} initialDishes={dishes}/>
 
 
             <Footer/>

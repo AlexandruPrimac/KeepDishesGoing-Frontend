@@ -35,13 +35,14 @@ function App() {
                         <Route path="/owner/dashboard" element={<RouteGuard><OwnerDashboardPage/></RouteGuard>}/>
                         <Route path="/owner/menu/:id" element={<RouteGuard><ManageMenuPage/></RouteGuard>}/>
                         <Route path="/owner/orders/:id" element={<RouteGuard><OrdersOwnerPage/></RouteGuard>}/>
-                        <Route path="/owner/restaurants/:id/dishes/:dishId/edit" element={<RouteGuard><EditDishPage/></RouteGuard>}/>
+                        <Route path="/owner/restaurants/:id/dishes/:dishId/edit"
+                               element={<RouteGuard><EditDishPage/></RouteGuard>}/>
                         <Route path="/basket" element={<BasketPage/>}/>
                         <Route path="/checkout" element={<CheckoutPage/>}/>
                         <Route path="/success" element={<PaymentSuccessPage/>}/>
                         <Route path="/cancel" element={<PaymentCancelPage/>}/>
-                        <Route path="/orders" element={<OrdersClientPage />} />
-                        <Route path="/orders/:orderId" element={<TrackOrderPage />} />
+                        <Route path="/orders" element={<OrdersClientPage/>}/>
+                        <Route path="/orders/:orderId" element={<TrackOrderPage/>}/>
                     </Routes>
                     <Toaster position="top-right" richColors closeButton/>
                 </BrowserRouter>
